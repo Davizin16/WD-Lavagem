@@ -1,3 +1,7 @@
+* {
+  box-sizing: border-box;
+}
+
 /*================
        ASIDE
   ================*/
@@ -85,7 +89,7 @@ h2 {
   font-size: 22px;
   margin-top: 80px;
   border-radius: 20px;
-  background-color: white;
+  background-color: red;
 }
 /*================
        HEADER
@@ -126,8 +130,9 @@ header p {
   justify-content: center;
   gap: 20px;
   margin-left: 300px;
+  flex-wrap: wrap;
   box-sizing: border-box;
-  width: calc(100%- 300px);
+  width: calc(100%- 340px);
 }
 .square-inf {
   display: grid;
@@ -172,6 +177,7 @@ header p {
   margin: 0;
 }
 .graficos {
+  width: calc(100%-340px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -256,7 +262,7 @@ header p {
   cursor: pointer;
 }
 #lista-proximas {
-  width: 80%;
+  width: calc(100%-340px);
   min-width: 0;
   overflow-x: auto;
   margin-left: 300px;
@@ -266,8 +272,8 @@ header p {
   border-radius: 10px;
 }
 .tabela-marcacoes {
-  width: 80%;
-  border-spacing: 100px 15px;
+  width: 100%;
+  border-spacing: 12px 10px;
   color: black;
 }
 
@@ -318,4 +324,268 @@ header p {
   background-color: #451d1d;
   border-radius: 15px;
   padding: 10px;
+}
+/* Tablet */
+@media (max-width: 1000px) {
+  aside {
+    width: 220px;
+    padding: 24px 16px;
+  }
+
+  header h1,
+  header p {
+    margin-left: 240px;
+  }
+
+  header::after {
+    left: 240px;
+    right: 24px;
+  }
+
+  #resumos,
+  .graficos,
+  #lista-proximas {
+    width: calc(100% - 260px);
+    margin-left: 240px;
+  }
+
+  #resumos {
+    justify-content: flex-start;
+  }
+
+  .square-inf {
+    flex: 1 1 220px;
+    margin-right: 0;
+  }
+
+  #div-grafico-marc,
+  #div-grafico-serv {
+    flex: 1 1 300px;
+    width: auto;
+  }
+
+  .marcacoes {
+    margin-left: 240px;
+    padding: 12px;
+    justify-content: space-between;
+  }
+
+  #marc-text {
+    margin-left: 0;
+  }
+}
+
+/* Celular */
+@media (max-width: 650px) {
+  /* A barra lateral passa para o topo e pode ser deslizada para os lados */
+  aside {
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 100px;
+    padding: 8px 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  aside a {
+    flex: 0 0 auto;
+  }
+  aside img {
+    width: 100px;
+  }
+
+  aside button {
+    width: auto;
+    min-height: 44px;
+    flex: 0 0 auto;
+    gap: 10px;
+    margin: 0;
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+
+  aside button img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+
+  header {
+    margin-top: 76px;
+    padding: 20px 16px 12px;
+  }
+
+  header h1,
+  header p {
+    margin-left: 0;
+  }
+
+  header h1 {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+  }
+
+  header p {
+    font-size: 16px;
+  }
+
+  header::after {
+    display: none;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+
+  /* Cartões de resumo em duas colunas */
+  #resumos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: auto;
+    margin: 12px 16px;
+  }
+
+  .square-inf {
+    width: 100%;
+    min-width: 0;
+    height: 118px;
+    margin: 0;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 8px;
+    padding: 10px;
+  }
+
+  .div-img-square-inf {
+    width: 38px;
+    height: 38px;
+    margin: 4px;
+  }
+
+  .square-inf > p:first-of-type {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .square-inf > p:last-of-type {
+    margin: 0;
+    font-size: 24px;
+  }
+
+  #total-receita {
+    font-size: 20px;
+  }
+
+  /* Gráficos um abaixo do outro */
+  .graficos {
+    width: auto;
+    margin: 12px 16px;
+    gap: 14px;
+  }
+
+  #div-grafico-marc,
+  #div-grafico-serv {
+    width: 100%;
+    height: 280px;
+    margin-top: 0;
+  }
+
+  #div-grafico-marc canvas,
+  #div-grafico-serv canvas {
+    max-height: 180px;
+  }
+
+  /* Título e botão da lista */
+  .marcacoes {
+    width: auto;
+    margin: 20px 16px 10px;
+    padding: 12px;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  #marc-text {
+    margin: 0;
+    gap: 8px;
+  }
+
+  #marc-text b {
+    font-size: 16px;
+  }
+
+  .marcacoes button {
+    margin-left: 0;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  /* A tabela mantém as colunas e permite deslizar horizontalmente */
+  #lista-proximas {
+    width: auto;
+    margin: 0 16px 20px;
+    overflow-x: auto;
+  }
+
+  .tabela-marcacoes {
+    width: max-content;
+    min-width: 100%;
+    border-spacing: 8px 10px;
+  }
+
+  .tabela-marcacoes th,
+  .tabela-marcacoes td {
+    padding: 8px;
+    white-space: nowrap;
+  }
+
+  .tabela-marcacoes th {
+    border-radius: 10px;
+  }
+
+  .dado-com-icone {
+    gap: 8px;
+  }
+
+  /* Formulário de login */
+  .form-login {
+    width: 100%;
+    padding: 16px;
+  }
+
+  #login-form {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    padding: 20px 16px;
+  }
+
+  .campo {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  .campo input {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .btn-entrar {
+    margin-top: 24px;
+    font-size: 18px;
+  }
+}
+
+/* Celulares bem estreitos */
+@media (max-width: 380px) {
+  #resumos {
+    grid-template-columns: 1fr;
+  }
+
+  .square-inf {
+    height: 105px;
+  }
 }

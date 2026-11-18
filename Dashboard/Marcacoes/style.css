@@ -1,3 +1,7 @@
+* {
+  box-sizing: border-box;
+}
+
 /*================
        ASIDE
   ================*/
@@ -52,7 +56,7 @@ header::after {
   height: 1.5px;
   background-color: gray;
   box-shadow: 0rem 8px 20px black;
-  top: 100px;
+  top: auto;
 }
 header h1 {
   margin-left: 300px;
@@ -64,4 +68,251 @@ header p {
   margin-left: 300px;
   margin-top: 0;
   font-size: 20px;
+}
+#lista-proximas {
+  width: calc(100%-340px);
+  min-width: 0;
+  overflow-x: auto;
+  margin-left: 300px;
+  margin-top: 20px;
+  background-color: white;
+  box-shadow: 0rem 8px 80px rgba(0, 0, 0, 0.178);
+  border-radius: 10px;
+}
+.tabela-marcacoes {
+  width: 100%;
+  border-spacing: 12px 10px;
+  color: black;
+}
+
+.tabela-marcacoes th {
+  background-color: rgba(187, 186, 186, 0.452);
+  padding: 10px 40px;
+  border-radius: 20px;
+}
+.icone-info {
+  width: 20px;
+  height: 20px;
+  color: white;
+  flex-shrink: 0;
+}
+
+.dado-com-icone {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+}
+.estado-acoes {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-concluir {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  border: 1px solid #55c878;
+  border-radius: 50%;
+  color: #55c878;
+  background: transparent;
+  cursor: pointer;
+}
+
+.estado-Pendente {
+  color: #ffda6a;
+  background-color: #493a10;
+  border-radius: 15px;
+  padding: 10px;
+}
+
+.estado-Concluido {
+  color: green;
+  background-color: #55c878;
+  border-radius: 15px;
+  padding: 10px;
+}
+
+.estado- .estado-cancelado {
+  color: #ff9999;
+  background-color: #451d1d;
+  border-radius: 15px;
+  padding: 10px;
+}
+/* Tablet */
+@media (max-width: 950px) {
+  aside {
+    width: 220px;
+    padding: 24px 16px;
+  }
+
+  header h1,
+  header p {
+    margin-left: 250px;
+  }
+
+  header::after {
+    left: 250px;
+    right: 24px;
+  }
+
+  #lista-proximas {
+    width: calc(100% - 280px);
+    margin-left: 250px;
+  }
+
+  .tabela-marcacoes {
+    min-width: 850px;
+  }
+
+  .tabela-marcacoes th {
+    padding: 10px 18px;
+  }
+}
+
+/* Telemóvel */
+@media (max-width: 650px) {
+  aside {
+    z-index: 10;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 76px;
+    padding: 8px 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  aside > img {
+    flex: 0 0 auto;
+    width: 90px;
+    height: auto;
+  }
+
+  .btn-aside {
+    flex: 0 0 auto;
+  }
+
+  aside a {
+    display: block;
+  }
+
+  aside button {
+    width: auto;
+    min-height: 42px;
+    margin: 0;
+    padding: 10px 12px;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  aside button img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+
+  .header {
+    margin-top: 92px;
+  }
+
+  header h1,
+  header p {
+    margin-left: 0;
+  }
+
+  header h1 {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+
+  header p {
+    font-size: 16px;
+  }
+
+  header::after {
+    display: none;
+  }
+
+  #lista-proximas {
+    width: auto;
+    margin: 20px 12px;
+    overflow-x: auto;
+  }
+
+  .tabela-marcacoes {
+    width: max-content;
+    min-width: 100%;
+    border-spacing: 8px 10px;
+  }
+
+  .tabela-marcacoes th,
+  .tabela-marcacoes td {
+    padding: 9px 10px;
+    white-space: nowrap;
+  }
+
+  .tabela-marcacoes th {
+    border-radius: 12px;
+  }
+
+  .dado-com-icone {
+    gap: 8px;
+  }
+}
+
+/* Telemóveis estreitos */
+@media (max-width: 380px) {
+  aside {
+    gap: 6px;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  aside > img {
+    width: 76px;
+  }
+
+  aside button {
+    padding: 9px;
+    font-size: 13px;
+  }
+
+  .header {
+    margin-top: 86px;
+  }
+
+  #lista-proximas {
+    margin-right: 8px;
+    margin-left: 8px;
+  }
+}
+
+/* Ecrãs muito largos */
+@media (min-width: 1500px) {
+  .header {
+    margin-top: 80px;
+  }
+
+  header h1,
+  header p {
+    margin-left: 320px;
+  }
+
+  header::after {
+    left: 320px;
+    right: 100px;
+  }
+
+  #lista-proximas {
+    width: calc(100% - 360px);
+    margin-left: 320px;
+  }
+
+  .tabela-marcacoes th,
+  .tabela-marcacoes td {
+    padding: 16px 20px;
+  }
 }
