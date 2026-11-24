@@ -139,11 +139,14 @@ function atualizarCartoes(marcacoes) {
     "lavagem completa - suv": 40,
     "lavagem completa - carrinha": 50,
     "lavagem completa - sedan": 30,
-    "lavegam completa": 30,
-    "revitalizacao de farois": 50,
-    farois: 50,
-    polimento: 100,
-    estofe: 80,
+    "revitalizacao de farois": 60,
+    "lavagem simples": 15,
+    "lavagem de estofos": 80,
+    polimento: 300,
+    higienizacao: 180,
+    vitrificacao: 600,
+    "descontaminacao de pintura": 80,
+    "higienizacao de ozonio": 30,
   };
 
   const receita = ativas.reduce((total, marcacao) => {

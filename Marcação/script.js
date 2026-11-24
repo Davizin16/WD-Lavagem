@@ -6,16 +6,23 @@ document.addEventListener("DOMContentLoaded", async function () {
   } else {
     console.log("Serviços recebidos do Supabase:", data);
   }
-  const lavagem = document.getElementById("btn-lavagem");
-  const farol = document.getElementById("btn-farol");
+  const lavagemCompleta = document.getElementById("btn-lavagem-completa");
+  const lavagemSimples = document.getElementById("btn-lavagem-simples");
   const polimento = document.getElementById("btn-polimento");
+  const farol = document.getElementById("btn-farol");
   const estofe = document.getElementById("btn-estofe");
+  const ozonio = document.getElementById("btn-ozonio");
+  const higienizacao = document.getElementById("btn-higienizacao");
+  const vitrificacao = document.getElementById("btn-vitrificacao");
+  const descontaminacao = document.getElementById("btn-descontaminacao");
   const btRemoveServico = document.querySelectorAll(".remove-serv");
 
   // aparecere resumo da lavagem
-  lavagem.addEventListener("click", function () {
-    const resumoMarcLavagem = document.getElementById("resumo-lavagem");
-    resumoMarcLavagem.classList.add("resumo-lavagem");
+  lavagemCompleta.addEventListener("click", function () {
+    const resumoMarcLavagem = document.getElementById(
+      "resumo-lavagem-completa",
+    );
+    resumoMarcLavagem.classList.add("resumo-lavagem-completa");
     resumoMarcLavagem.style.display = "flex";
   });
   const precosPorTipo = {
@@ -23,6 +30,11 @@ document.addEventListener("DOMContentLoaded", async function () {
     carrinha: 50,
     sedan: 30,
   };
+  lavagemSimples.addEventListener("click", function () {
+    const resumoMarcLavagem = document.getElementById("resumo-lavagem-simples");
+    resumoMarcLavagem.classList.add("resumo-lavagem-simles");
+    resumoMarcLavagem.style.display = "flex";
+  });
 
   const selectLavagem = document.getElementById("lavagem-select");
   const precoLavagem = document.getElementById("preco-lavagem");
@@ -34,6 +46,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   }
   selectLavagem.addEventListener("change", atualizarPrecoLavagem);
   atualizarPrecoLavagem();
+
   // aparecer resumo do farol
   farol.addEventListener("click", function () {
     const resumoMarcFarol = document.getElementById("resumo-farol");
@@ -55,12 +68,46 @@ document.addEventListener("DOMContentLoaded", async function () {
     resumoMarcEstofe.classList.add("resumo-estofe");
     resumoMarcEstofe.style.display = "flex";
   });
+  // aparecer resumo ozonio
+
+  ozonio.addEventListener("click", function () {
+    const resumoMarcOzonio = document.getElementById("resumo-ozonio");
+    resumoMarcOzonio.classList.add("resumo-ozonio");
+    resumoMarcOzonio.style.display = "flex";
+  });
+  // aparecer resumo higienização
+
+  higienizacao.addEventListener("click", function () {
+    const resumoMarcHigienizacao = document.getElementById(
+      "resumo-higienizacao",
+    );
+    resumoMarcHigienizacao.classList.add("resumo-higienizacao");
+    resumoMarcHigienizacao.style.display = "flex";
+  });
+  // aparecer resumo vitrificação
+
+  vitrificacao.addEventListener("click", function () {
+    const resumoMarcVitrificacao = document.getElementById(
+      "resumo-vitrificacao",
+    );
+    resumoMarcVitrificacao.classList.add("resumo-vitrificacao");
+    resumoMarcVitrificacao.style.display = "flex";
+  });
+  // aparecer resumo descontaminação
+
+  descontaminacao.addEventListener("click", function () {
+    const resumoMarcDescontaminacao = document.getElementById(
+      "resumo-descontaminacao",
+    );
+    resumoMarcDescontaminacao.classList.add("resumo-descontaminacao");
+    resumoMarcDescontaminacao.style.display = "flex";
+  });
 
   //remover serviço
   btRemoveServico.forEach(function (botao) {
     botao.addEventListener("click", function () {
       const resumo = botao.closest(
-        "#resumo-lavagem, #resumo-farol, #resumo-polimento, #resumo-estofe",
+        "#resumo-lavagem-completa, #resumo-lavagem-simples, #resumo-farol, #resumo-polimento, #resumo-estofe, #resumo-ozonio, #resumo-higienizacao, #resumo-vitrificacao, #resumo-descontaminacao",
       );
 
       if (resumo) {
@@ -150,10 +197,15 @@ document.addEventListener("DOMContentLoaded", async function () {
     const hora = botaoHoraSelecionado?.textContent.trim();
 
     const servicosSelecionados = [
-      ["resumo-lavagem", "Lavagem Completa"],
-      ["resumo-farol", "Faróis"],
+      ["resumo-lavagem-completa", "Lavagem Completa"],
+      ["resumo-lavagem-simples", "Lavagem Simples"],
+      ["resumo-farol", "Revitalização de Faróis"],
       ["resumo-polimento", "Polimento"],
-      ["resumo-estofe", "Estofos"],
+      ["resumo-estofe", "Lavagem de Estofos"],
+      ["resumo-ozonio", "Higienização de Ozônio"],
+      ["resumo-higienizacao", "Higienização"],
+      ["resumo-vitrificacao", "Vitrificação"],
+      ["resumo-descontaminacao", "Descontaminação de Pintura"],
     ];
 
     const servicos = [];

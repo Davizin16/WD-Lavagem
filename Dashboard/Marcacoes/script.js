@@ -33,8 +33,15 @@ function obterServicos(marcacao) {
 
   return servicos || "—";
 }
+let todasMarcacoes = [];
 
 async function iniciarPagina() {
+  const filtro = document.getElementById("filtro");
+
+  filtro?.addEventListener("change", () => {
+    mostrarTodasMarcacoes(todasMarcacoes);
+  });
+
   await carregarTodasMarcacoes();
 }
 
@@ -48,7 +55,7 @@ async function carregarTodasMarcacoes() {
 
   lista.textContent = "A carregar marcações...";
 
-  const { data: marcacoes, error } = await supabaseClient
+  const { data, error } = await supabaseClient
     .from("marcacoes")
     .select("*")
     .order("dia-marcado", { ascending: false })
@@ -60,39 +67,66 @@ async function carregarTodasMarcacoes() {
     return;
   }
 
-  mostrarTodasMarcacoes(marcacoes ?? []);
+  todasMarcacoes = data ?? [];
+  mostrarTodasMarcacoes(todasMarcacoes);
 }
 
 function mostrarTodasMarcacoes(marcacoes) {
   const lista = document.getElementById("lista-proximas");
-
   if (!lista) return;
 
-  if (marcacoes.length === 0) {
-    lista.textContent = "Ainda não há marcações.";
+  // Oculta marcações de dias anteriores, sem apagá-las do Supabase.
+  const hojeISO = dataLocalISO(new Date());
+  const filtro = document.getElementById("filtro")?.value ?? "todas";
+
+  const atuais = marcacoes.filter((marcacao) => {
+    const data = obterData(marcacao);
+    return data && data >= hojeISO;
+  });
+
+  const filtradas = atuais.filter((marcacao) => {
+    const estado = normalizar(marcacao.status || "pendente");
+    if (filtro === "todas") {
+      return true;
+    }
+    if (filtro === "pendente") {
+      return (
+        !estado.includes("conclu") &&
+        !estado.includes("cancel") &&
+        estado.includes("")
+      );
+    }
+    if (filtro === "concluido") return estado.includes("conclu");
+    if (filtro === "cancelado") return estado.includes("cancel");
+
+    return true;
+  });
+
+  if (filtradas.length === 0) {
+    lista.textContent = "Não há marcações para este filtro.";
     return;
   }
 
   const tabela = document.createElement("table");
   tabela.className = "tabela-marcacoes";
-
-  const cabecalho = document.createElement("thead");
-  cabecalho.innerHTML = `
-    <tr>
-      <th>Cliente</th>
-      <th>Telefone</th>
-      <th>Serviço</th>
-      <th>Data</th>
-      <th>Hora</th>
-      <th>Estado</th>
-    </tr>
+  tabela.innerHTML = `
+    <thead>
+      <tr>
+        <th>Cliente</th>
+        <th>Telefone</th>
+        <th>Serviço</th>
+        <th>Data</th>
+        <th>Hora</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
   `;
 
-  const corpo = document.createElement("tbody");
+  const corpo = tabela.querySelector("tbody");
 
-  marcacoes.forEach((marcacao) => {
+  filtradas.forEach((marcacao) => {
     const linha = document.createElement("tr");
-
     const dataOriginal = obterData(marcacao);
     const dataFormatada = dataOriginal
       ? new Date(`${dataOriginal}T12:00:00`).toLocaleDateString("pt-PT")
@@ -102,12 +136,8 @@ function mostrarTodasMarcacoes(marcacoes) {
     const estadoNormalizado = normalizar(estadoOriginal);
 
     let classeEstado = "Pendente";
-
-    if (estadoNormalizado.includes("conclu")) {
-      classeEstado = "Concluido";
-    } else if (estadoNormalizado.includes("cancel")) {
-      classeEstado = "cancelado";
-    }
+    if (estadoNormalizado.includes("conclu")) classeEstado = "Concluido";
+    else if (estadoNormalizado.includes("cancel")) classeEstado = "cancelado";
 
     const valores = [
       obterNome(marcacao),
@@ -124,58 +154,20 @@ function mostrarTodasMarcacoes(marcacoes) {
     });
 
     const celulaEstado = document.createElement("td");
-    const grupoEstado = document.createElement("span");
     const etiquetaEstado = document.createElement("span");
-
-    grupoEstado.className = "estado-acoes";
     etiquetaEstado.className = `estado estado-${classeEstado}`;
     etiquetaEstado.textContent = estadoOriginal;
-
-    grupoEstado.appendChild(etiquetaEstado);
-
-    const podeConcluir =
-      !estadoNormalizado.includes("conclu") &&
-      !estadoNormalizado.includes("cancel");
-
-    if (podeConcluir && marcacao.id != null) {
-      const botaoConcluir = document.createElement("button");
-
-      botaoConcluir.type = "button";
-      botaoConcluir.className = "btn-concluir";
-      botaoConcluir.title = "Concluir serviço";
-      botaoConcluir.setAttribute("aria-label", "Concluir serviço");
-      botaoConcluir.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="currentColor" d="m9 16.17-3.88-3.88L3.71 13.7 9 19l12-12-1.41-1.41z"/>
-        </svg>
-      `;
-
-      botaoConcluir.addEventListener("click", async () => {
-        botaoConcluir.disabled = true;
-
-        const { error } = await supabaseClient
-          .from("marcacoes")
-          .update({ status: "concluido" })
-          .eq("id", marcacao.id);
-
-        if (error) {
-          console.error("Erro ao concluir a marcação:", error);
-          alert(`Não foi possível atualizar: ${error.message}`);
-          botaoConcluir.disabled = false;
-          return;
-        }
-
-        await carregarTodasMarcacoes();
-      });
-
-      grupoEstado.appendChild(botaoConcluir);
-    }
-
-    celulaEstado.appendChild(grupoEstado);
+    celulaEstado.appendChild(etiquetaEstado);
     linha.appendChild(celulaEstado);
     corpo.appendChild(linha);
   });
 
-  tabela.append(cabecalho, corpo);
   lista.replaceChildren(tabela);
+}
+
+function dataLocalISO(data) {
+  const ano = data.getFullYear();
+  const mes = String(data.getMonth() + 1).padStart(2, "0");
+  const dia = String(data.getDate()).padStart(2, "0");
+  return `${ano}-${mes}-${dia}`;
 }

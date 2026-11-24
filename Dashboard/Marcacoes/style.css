@@ -40,8 +40,11 @@ aside a {
 /*================
        HEADER
   ================*/
-.header {
+.header-info {
   margin-top: 70px;
+}
+.header-info p {
+  margin: 0 0 0 300px;
 }
 header {
   position: relative;
@@ -117,6 +120,19 @@ header p {
   border-radius: 50%;
   color: #55c878;
   background: transparent;
+  cursor: pointer;
+}
+
+.filtros-marcacoes {
+  margin-left: 800px;
+}
+#filtro {
+  margin-left: 300px;
+  font-size: 18px;
+  margin-bottom: 20px;
+  border: 1px solid gray;
+  border-radius: 10px;
+  padding: 10px 14px;
   cursor: pointer;
 }
 

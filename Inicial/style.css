@@ -2,373 +2,506 @@ html {
   color: white;
   scroll-behavior: smooth;
   background-color: black;
+  font-family: "Montserrat", Arial, sans-serif;
 }
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
 }
+
+img {
+  max-width: 100%;
+}
+
+/*================
+  BOTÃO WHATSAPP
+  ================*/
 .wpp {
   position: fixed;
   right: 25px;
   bottom: 25px;
-  z-index: 2;
+  z-index: 20;
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 15px 22px;
-  background: #25d366;
-  color: #fff;
   border-radius: 50px;
+  background: #25d366;
+  color: white;
   text-decoration: none;
   font-size: 14px;
   font-weight: bold;
   box-shadow: 0 8px 30px #25d36659;
-  transition: 0.3s ease-in-out;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
+
 .wpp:hover {
   transform: translateY(-5px);
   box-shadow: 0 12px 40px #25d36680;
 }
+
+.wpp img {
+  width: 28px;
+  height: 28px;
+}
+
 /*================
-       CABEÇALHO MOBILE
+  CABEÇALHO MOBILE
   ================*/
 #menu-mobile {
   display: none;
 }
 
 /*================
-       CABEÇALHO pc
+  CABEÇALHO PC
   ================*/
 #cabecalho {
-  height: 130px;
-  top: 0%;
-  right: 0%;
-  background-size: cover;
-  width: 100%;
-  display: flex;
   position: fixed;
-  gap: 35px;
-  justify-content: center;
+  top: 0;
+  right: 0;
+  z-index: 15;
+  display: flex;
   align-items: center;
-  padding: 0px 20px;
-  font-weight: 800;
+  justify-content: center;
+  gap: 35px;
+  width: 100%;
+  height: 130px;
+  padding: 0 20px;
   background-color: rgba(0, 0, 0, 0.55);
+  font-weight: 800;
 }
 
 #cabecalho a {
-  list-style: none;
-  text-decoration: none;
-  color: white;
+  display: flex;
   align-items: center;
+  color: white;
+  text-decoration: none;
   cursor: pointer;
 }
 
+#cabecalho a img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+#cabecalho a:has(img[alt="LogoWD"]) img {
+  width: 150px;
+  height: auto;
+}
+
 #cabecalho button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
   background-color: red;
   color: white;
-  border-radius: 10px;
-  box-shadow: 0rem 8px 20px rgba(0, 0, 0, 0.8);
-  border: none;
-  padding: 10px 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
   font-weight: 700;
   letter-spacing: 1px;
   cursor: pointer;
 }
 
 /*================
-       INICIO (1)
+  INÍCIO
   ================*/
-
 #inicio {
-  justify-content: center;
   display: flex;
-  background-image:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 1) 100%),
-    url(https://eautomotiva.com.br/wp-content/uploads/2024/01/profissional-com-pincel-lavando-roda-de-carro.jpg);
-  padding: 100px 0px;
-  height: 600px;
-  background-size: cover;
-  background-position: center;
   flex-direction: column;
-}
-#inicio p {
-  border-left: 2px solid red;
   justify-content: center;
-  padding: 10px 10px;
-  margin-bottom: 0;
-  margin-top: 0;
-  margin-left: 20px;
+  min-height: 700px;
+  padding: 150px 40px 100px;
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 55%, black 100%),
+    url("https://eautomotiva.com.br/wp-content/uploads/2024/01/profissional-com-pincel-lavando-roda-de-carro.jpg");
+  background-position: center;
+  background-size: cover;
 }
 
-h1 {
-  font-size: 4rem;
-  margin-top: 0;
-  margin-bottom: 0;
-  margin-left: 20px;
+#inicio p {
+  margin: 0 0 0 20px;
+  padding: 10px;
+  border-left: 2px solid red;
+  line-height: 1.5;
 }
+
+#inicio h1 {
+  margin: 0 0 0 20px;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
 h1 span {
   display: block;
 }
-p span {
-  display: block;
-}
+
 #p2-inicio {
   font-size: 100%;
 }
+
+#p2-inicio span {
+  display: block;
+}
+
 .bt-opcao {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 40px;
+  gap: 20px;
+  margin: 24px 0 0 20px;
 }
+
 .bt-opcao button {
-  padding: 20px 20px;
+  padding: 18px 20px;
+  border: none;
   border-radius: 10px;
   background-color: #cc0000;
-  border: none;
   color: white;
-  box-shadow: 0rem 8px 20px rgba(0, 0, 0, 1);
+  box-shadow: 0 8px 20px black;
   cursor: pointer;
   transition:
     transform 0.2s ease,
-    box-shadow 0.2s ease,
-    background-color 0.2s ease;
+    box-shadow 0.2s ease;
 }
+
 .bt-opcao button:hover {
-  background-color: #cc0000;
-  transform: translateY(-10px);
-  box-shadow: 0rem 8px 20px rgba(0, 0, 0, 0.8);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
 }
+
 .bt-opcao button:active {
   transform: translateY(0);
 }
 
 /*================
-    QUEM SOMOS? (2)
+  QUEM SOMOS
   ================*/
+.garantimos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  width: min(100% - 48px, 1100px);
+  margin: 0 auto;
+  padding: 80px 0;
+}
+
 #img-sec2 {
   flex: 1;
+  min-width: 0;
 }
+
 #img-sec2 img {
   display: block;
   width: 100%;
   max-width: 400px;
   height: auto;
-  border: 12px;
+  border-radius: 12px;
 }
-.garantimos {
-  justify-content: center;
-  align-items: center;
-  display: flex;
-  gap: 48px;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 80px 24px;
-}
+
 .sec2-txt {
   flex: 1;
-  margin: 0 40;
+  min-width: 0;
+  margin: 0;
   padding: 0;
 }
+
 #quem-sms-p {
-  font-size: 18px;
-  border-left: 2px solid #cc0000;
   padding: 10px;
+  border-left: 2px solid #cc0000;
+  font-size: 18px;
 }
+
 #h2-sec2 {
   font-size: 2.5rem;
+  line-height: 1.2;
 }
+
 #txt-sec2 {
   font-size: 16px;
   line-height: 1.6;
 }
+
 .esperar {
   margin-top: 32px;
 }
+
 .esperar h3 {
   margin-bottom: 12px;
-  border-left: 2px solid #cc0000;
   padding: 10px;
+  border-left: 2px solid #cc0000;
 }
+
 .esperar ul {
-  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
   padding: 0;
   margin: 0;
+  list-style: none;
 }
+
+#li1,
+#li2 {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .esperar li {
   position: relative;
   padding-left: 28px;
-  margin-bottom: 12px;
+  line-height: 1.5;
 }
+
 .esperar li::before {
-  content: "✓";
   position: absolute;
   left: 0;
   color: #39c76a;
+  content: "✓";
   font-weight: bold;
-}
-#li2,
-#li1 {
-  justify-content: center;
-  align-items: center;
-  display: flex;
-}
-#li1 {
-  margin-right: 100px;
-  padding-bottom: 20px;
 }
 
 /*================
-    QUEM SOMOS? (3)
+  SERVIÇOS
   ================*/
-.serviços h2 {
-  border-left: 2px solid #cc0000;
-  padding: 10px;
-  margin-left: 0px;
-  margin-bottom: 20px;
-  margin-left: 20px;
-}
-.serviços-div {
-  justify-content: center;
-  align-items: center;
-  display: flex;
-  gap: 20px;
-}
-.serviço-conteudo {
+.serviços {
   width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+
+.serviços h2 {
+  margin: 0 0 24px;
+  padding: 10px 14px;
+  border-left: 2px solid #cc0000;
+}
+
+.serviços-div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 22px;
+  width: 100%;
+}
+
+.serviço-conteudo,
+#lavagem-completa,
+#lavagem-simples,
+#polimento,
+#farol,
+#estofos,
+#ozonio,
+#higienização,
+#vitrificacao,
+#descontaminacao {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 10px;
-  padding: 10px 20px;
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.6);
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 320px;
+  height: auto;
+  margin: 0;
+  padding: 24px;
+  overflow: hidden;
+  border: 2px solid #cc0000;
+  border-radius: 15px;
+  background-color: #191919;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.9)
+  );
+  background-position: center;
+  background-size: cover;
+  text-align: left;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
 }
+
+.serviço-conteudo:hover {
+  transform: translateY(-5px);
+  border-color: #ff3333;
+}
+
+/* Imagens dos serviços que já tinham fotografia */
+#lavagem-completa {
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.9)),
+    url("https://i.pinimg.com/736x/4c/9e/b5/4c9eb52e97e1f2b7a84b6f17259435fa.jpg");
+}
+#lavagem-simples {
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.9)),
+    url("https://i.pinimg.com/736x/bf/bb/08/bfbb089f95c23829166221688d48ab62.jpg");
+}
+
+#polimento {
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.9)),
+    url("https://i.pinimg.com/1200x/2c/88/0f/2c880ff0982ac8226945c7ce77e4181f.jpg");
+}
+
+#farol {
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.9)),
+    url("https://i.pinimg.com/736x/56/2b/c9/562bc9ea42c60c48703baf4b4e9e062d.jpg");
+}
+#estofos {
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.9)),
+    url("https://i.pinimg.com/1200x/f0/da/5b/f0da5b50f3c9b27b39a972eabe75e95d.jpg");
+}
+#ozonio {
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.9)),
+    url("https://i.pinimg.com/736x/04/b1/cf/04b1cff128af90daa74b1b11036a2ed9.jpg");
+}
+#higienizacao {
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.9)),
+    url("https://i.pinimg.com/736x/ad/ff/6a/adff6a748f42a67a25cb9b9fb5dc9cf9.jpg");
+}
+#vitrificacao {
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.9)),
+    url("https://i.pinimg.com/736x/e7/e9/1a/e7e91ab418f95f93f9a01e29260a82ed.jpg");
+}
+#descontaminacao {
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.9)),
+    url("https://i.pinimg.com/1200x/03/d0/f0/03d0f08d7d455498bbd4ca0fe821e85b.jpg");
+}
+
+.serviço-conteudo h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  text-shadow: 0 2px 8px black;
+}
+
+.serviço-conteudo b {
+  color: #ff4545;
+  font-size: 1.2rem;
+  -webkit-text-stroke: 0;
+}
+
+.serviço-conteudo p {
+  margin: 0 0 8px;
+  color: #ededed;
+  line-height: 1.5;
+  text-shadow: 0 2px 6px black;
+}
+
+.serviço-conteudo > a {
+  width: 100%;
+  margin-top: auto;
+  text-decoration: none;
+}
+
 .serviço-conteudo button {
-  padding: 12px 24px;
+  width: 100%;
+  padding: 12px 18px;
   border: 0;
   border-radius: 8px;
   background: #cc0000;
   color: white;
   font-weight: bold;
   cursor: pointer;
-}
-.serviço-conteudo h3,
-b {
-  font-size: 2rem;
-  margin-bottom: 0px;
-  border-color: 1px solid black;
-  -webkit-text-stroke: 1px white;
-}
-#lavagem {
-  background-image:
-    linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.55) 55%,
-      rgba(0, 0, 0, 0.5) 100%
-    ),
-    url("https://i.pinimg.com/736x/4c/9e/b5/4c9eb52e97e1f2b7a84b6f17259435fa.jpg");
+  transition: background-color 0.2s ease;
 }
 
-#polimento {
-  background-image:
-    linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.55) 55%,
-      rgba(0, 0, 0, 0.5) 100%
-    ),
-    url("https://i.pinimg.com/1200x/2c/88/0f/2c880ff0982ac8226945c7ce77e4181f.jpg");
+.serviço-conteudo button:hover {
+  background: #a90000;
 }
-#higienização {
-  background-image:
-    linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.55) 55%,
-      rgba(0, 0, 0, 0.5) 100%
-    ),
-    url("https://i.pinimg.com/1200x/f0/da/5b/f0da5b50f3c9b27b39a972eabe75e95d.jpg");
-}
-#farol {
-  background-image:
-    linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.55) 55%,
-      rgba(0, 0, 0, 0.5) 100%
-    ),
-    url("https://i.pinimg.com/736x/56/2b/c9/562bc9ea42c60c48703baf4b4e9e062d.jpg");
-}
-#lavagem,
-#polimento,
-#higienização,
-#farol {
-  width: 350px;
-  height: 500px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  border: 2px solid #cc0000;
-  border-radius: 15px;
-  background-position: center;
-  background-size: cover;
-}
+
 /*================
-    BENEFICIOS (4)
+  BENEFÍCIOS
   ================*/
-.benf h2 {
-  border-left: 2px solid #cc0000;
-  padding: 10px;
-  margin-left: 20px;
-  margin-bottom: 20px;
-  margin-top: 80px;
-}
-.benf-div {
-  justify-content: center;
-  align-items: center;
-  display: flex;
-  gap: 32px;
-}
-.square-beneficio {
+.benf {
   width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+
+.benf h2 {
+  margin: 45px 0 24px;
+  padding: 10px;
+  border-left: 2px solid #cc0000;
+}
+
+.benf-div {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.benf-top,
+.benf-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.square-beneficio {
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
+  justify-content: center;
   gap: 8px;
-  padding: 0px;
-  border-radius: 12px;
+  width: 100%;
+  min-height: 250px;
+  padding: 20px;
+  border: 2px solid #cc0000;
+  border-radius: 15px;
   background: rgba(0, 0, 0, 0.6);
+  text-align: center;
 }
+
+.square-beneficio img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.square-beneficio p {
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
 #sq-1,
 #sq-2,
 #sq-3,
 #sq-4,
 #sq-5,
 #sq-6 {
-  width: 600px;
-  height: 250px;
-
-  margin-bottom: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid #cc0000;
-  border-radius: 15px;
   background-position: center;
   background-size: cover;
 }
+
 #sq-1 p,
 #sq-2 p,
 #sq-3 p,
 #sq-4 p,
 #sq-5 p,
 #sq-6 p {
-  padding: 0px 80px;
+  padding: 0 16px;
   font-size: 16px;
 }
+
 /*================
-   MARCAÇÃO (5)
+  MARCAÇÃO / CONTACTOS
   ================*/
 .marcacao {
   display: flex;
@@ -376,16 +509,21 @@ b {
   justify-content: center;
   gap: 32px;
   margin-top: 50px;
+  padding: 0 24px;
 }
-.marcacao b {
-  padding: 20px 40px;
+
+.marcacao > b {
   margin-top: 40px;
+  padding: 20px 40px;
 }
+
 .div2 {
-  display: block;
-  align-items: center;
-  justify-content: center;
+  width: min(100%, 1000px);
+  min-height: 900px;
   margin-bottom: 100px;
+  padding: 24px;
+  border: 2px solid #cc0000;
+  border-radius: 15px;
   background-image:
     linear-gradient(
       to bottom,
@@ -393,93 +531,70 @@ b {
       rgba(0, 0, 0, 0.8) 100%
     ),
     url("https://i.pinimg.com/1200x/4d/32/ec/4d32ecb5f29d051c94bdd033eb84272b.jpg");
-  height: 1200px;
-  width: 1000px;
   background-position: center;
   background-size: cover;
-  border: 2px solid #cc0000;
-  border-radius: 15px;
 }
+
 .div2 h3 {
+  padding: 10px 26px;
   font-size: 32px;
-  padding: 10px 50px;
 }
+
 #marc-1 p {
+  padding: 20px 40px;
+  color: #e4dcdc;
   font-size: 18px;
-  padding: 20px 80px;
-  color: rgb(228, 220, 220);
+  line-height: 1.6;
 }
+
 #marc-1 button {
-  background: aliceblue;
+  margin: 0 0 20px 20px;
   padding: 10px 40px;
-  margin-left: 20px;
+  border: 0;
   border-radius: 10px;
-  cursor: pointer;
-  margin-bottom: 20px;
+  background: aliceblue;
   font-size: 20px;
+  cursor: pointer;
 }
+
 .marc-icon img {
-  background-color: #fff;
-  border-radius: 50%;
+  width: 40px;
+  height: 40px;
   margin-top: 20px;
+  border-radius: 50%;
+  background-color: white;
 }
+
 #marc-tel p,
 #horario p,
 #address p {
-  font-size: 25px;
-  padding: 0px 20px;
-  color: rgb(228, 220, 220);
+  padding: 0 20px;
+  color: #e4dcdc;
+  font-size: 20px;
+  line-height: 1.5;
 }
 
-.container {
-  height: 30vh;
-}
 .mapa {
+  width: min(100% - 40px, 500px);
+  height: 250px;
   margin-left: 20px;
-  width: 300px;
-  height: 200px;
   border: none;
   border-radius: 8px;
-  box-shadow: 0 0 25px #000;
+  box-shadow: 0 0 25px black;
 }
-/* Ajustes para diferentes tamanhos de ecrã */
+
+/*================
+  TABLETS
+  ================*/
 @media (max-width: 1100px) {
   #cabecalho {
-    box-sizing: border-box;
-    left: 0;
-    right: 0;
-    width: 100%;
     gap: 18px;
     padding: 10px 16px;
   }
 
-  .serviços-div {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 350px));
-    justify-content: center;
-    gap: 20px;
-  }
-
-  .benf-div {
-    display: block;
-    padding: 0 20px;
-  }
-
   .benf-top,
   .benf-bottom {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  #sq-1,
-  #sq-2,
-  #sq-3,
-  #sq-4,
-  #sq-5,
-  #sq-6 {
-    box-sizing: border-box;
-    width: 100%;
   }
 
   .marc-icon {
@@ -487,73 +602,89 @@ b {
   }
 }
 
-/* Telemóveis, incluindo iPhone */
+/*================
+  TELEMÓVEIS
+  ================*/
 @media (max-width: 650px) {
   #menu-mobile {
-    height: 130px;
-    margin-top: 50px;
-    background-size: cover;
-    width: 100%;
-    display: flex;
-    gap: 35px;
-    padding: 0px 20px;
-    font-weight: 800;
-    background-color: rgba(0, 0, 0, 0.55);
-  }
-  .icn-cbc {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 100px;
+    margin-top: 0;
+    padding: 10px 16px;
+    background-color: rgba(0, 0, 0, 0.85);
+    font-weight: 800;
+  }
 
-    gap: 15px;
+  #menu-mobile > img {
+    flex: 0 0 auto;
+    width: 100px;
+    height: auto;
+  }
+
+  #menu-mobile nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px 12px;
+  }
+
+  #menu-mobile nav br {
+    display: none;
   }
 
   #menu-mobile a {
-    list-style: none;
-    text-decoration: none;
-    color: white;
+    display: inline-flex;
     align-items: center;
+    color: white;
+    text-decoration: none;
     cursor: pointer;
   }
+
+  #menu-mobile .icn-cbc {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  #menu-mobile nav img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+  }
+
   #menu-mobile button {
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 10px;
     background-color: red;
     color: white;
-    border-radius: 10px;
-    box-shadow: 0rem 8px 20px rgba(0, 0, 0, 0.8);
-    border: none;
-    padding: 10px 2pc;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 1px;
     cursor: pointer;
   }
+
   #cabecalho {
     display: none;
   }
 
-  #cabecalho > img {
-    display: none;
-  }
-
-  #cabecalho a {
-    display: none;
-  }
-
-  #cabecalho button {
-    display: none;
-  }
-
   #inicio {
-    box-sizing: border-box;
     width: 100%;
-    height: auto;
     min-height: 600px;
     padding: 70px 20px;
-    background-size: cover;
     background-position: center;
+    background-size: cover;
   }
 
   #inicio p,
-  h1 {
+  #inicio h1 {
     margin-left: 0;
   }
 
@@ -562,7 +693,7 @@ b {
     line-height: 1.5;
   }
 
-  h1 {
+  #inicio h1 {
     font-size: clamp(2.2rem, 11vw, 3.5rem);
     overflow-wrap: anywhere;
   }
@@ -575,7 +706,7 @@ b {
     flex-direction: column;
     align-items: stretch;
     gap: 14px;
-    margin-top: 18px;
+    margin: 18px 0 0;
   }
 
   .bt-opcao a,
@@ -584,11 +715,10 @@ b {
   }
 
   .garantimos {
-    box-sizing: border-box;
-    width: 100%;
     flex-direction: column;
     align-items: stretch;
     gap: 24px;
+    width: 100%;
     padding: 48px 20px;
   }
 
@@ -608,59 +738,53 @@ b {
     font-size: 2rem;
   }
 
+  .esperar ul {
+    grid-template-columns: 1fr;
+  }
+
   #li1,
   #li2 {
-    display: block;
+    display: flex;
     margin: 0;
     padding: 0;
   }
 
-  .esperar ul {
-    display: block;
-  }
-
-  .esperar li {
-    margin-bottom: 14px;
-  }
-
   .serviços {
-    width: 100%;
-    padding: 35px 16px;
+    padding: 36px 16px;
   }
 
   .serviços h2 {
-    margin-left: 4px;
+    margin-bottom: 18px;
   }
 
   .serviços-div {
     grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
+    gap: 16px;
   }
 
-  #lavagem,
+  #lavagem-completa,
+  #lavagem-simples,
   #polimento,
+  #farol,
+  #estofos,
+  #ozonio,
   #higienização,
-  #farol {
-    box-sizing: border-box;
-    width: 100%;
-    height: 420px;
+  #vitrificacao,
+  #descontaminacao {
+    min-height: 280px;
+    padding: 20px;
   }
 
-  .serviço-conteudo h3,
-  .serviço-conteudo b {
-    font-size: 1.5rem;
+  .serviço-conteudo h3 {
+    font-size: 1.2rem;
   }
 
   .benf {
-    width: 100%;
+    padding: 0 16px;
   }
 
   .benf h2 {
-    margin: 45px 16px 20px;
-  }
-
-  .benf-div {
-    padding: 0 16px;
+    margin: 45px 0 20px;
   }
 
   .benf-top,
@@ -669,24 +793,9 @@ b {
     gap: 16px;
   }
 
-  #sq-1,
-  #sq-2,
-  #sq-3,
-  #sq-4,
-  #sq-5,
-  #sq-6 {
+  .square-beneficio {
     min-height: 230px;
-    height: auto;
     padding: 20px 10px;
-  }
-
-  #sq-1 p,
-  #sq-2 p,
-  #sq-3 p,
-  #sq-4 p,
-  #sq-5 p,
-  #sq-6 p {
-    padding: 0 16px;
   }
 
   .marcacao {
@@ -696,23 +805,20 @@ b {
   }
 
   .div2 {
-    box-sizing: border-box;
     width: 100%;
-    height: auto;
     min-height: 0;
-    padding: 24px 18px;
     margin-bottom: 45px;
+    padding: 24px 18px;
   }
 
   .div2 h3 {
-    font-size: 1.7rem;
     padding: 0;
+    font-size: 1.7rem;
   }
 
   #marc-1 p {
     padding: 14px 0;
     font-size: 16px;
-    line-height: 1.6;
   }
 
   #marc-1 button {
@@ -722,8 +828,14 @@ b {
   #marc-tel p,
   #horario p,
   #address p {
-    font-size: 16px;
     padding: 0;
+    font-size: 16px;
+  }
+
+  .mapa {
+    width: calc(100% - 20px);
+    height: 200px;
+    margin-left: 10px;
   }
 
   .wpp {
@@ -733,44 +845,63 @@ b {
   }
 }
 
-/* Ecrãs grandes e televisões */
+/*================
+  TELEMÓVEIS ESTREITOS
+  ================*/
+@media (max-width: 380px) {
+  #menu-mobile {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  #menu-mobile > img {
+    width: 82px;
+  }
+
+  #menu-mobile nav {
+    gap: 6px;
+  }
+
+  #menu-mobile button {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  .serviços {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .serviços-div .serviço-conteudo {
+    padding: 18px;
+  }
+
+  .wpp {
+    right: 10px;
+    bottom: 10px;
+  }
+}
+
+/*================
+  ECRÃS GRANDES E TELEVISÕES
+  ================*/
 @media (min-width: 1600px) {
   #inicio {
-    box-sizing: border-box;
     min-height: 800px;
-    height: auto;
     padding-left: max(10vw, calc((100vw - 1500px) / 2));
-    background-size: cover;
   }
 
   .garantimos,
   .serviços,
   .benf {
     max-width: 1700px;
-    margin-left: auto;
-    margin-right: auto;
   }
 
   .serviços-div {
-    display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  #lavagem,
-  #polimento,
-  #higienização,
-  #farol {
-    box-sizing: border-box;
-    width: 100%;
-  }
-
-  #sq-1,
-  #sq-2,
-  #sq-3,
-  #sq-4,
-  #sq-5,
-  #sq-6 {
-    box-sizing: border-box;
-    width: 100%;
+  .div2 {
+    width: min(100%, 1200px);
   }
 }

@@ -55,7 +55,7 @@
             placeholder="Numero de telemóvel" id="telefone"
             required>
           </div>
-          <div class="email-div"">
+          <div class="email-div">
             <label for="email-cliente">E-mail</label>
             <input type="email"
             id="email-cliente"
@@ -73,36 +73,71 @@
             <p>Selecione o serviço</p>
           </div>
           <div class="escolhas">
-            <button type="button" id="btn-lavagem">
-              <img
-                src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAABx0lEQVR4AeyWb3LCIBTEoSfxKHoS9STGk6gnqTexN0n39wwMEJgpaWP7oZ23CRB2lz8P6pv7pb9/45ct/N9c6nEcB+Eh9Aacg0ib1hI2ZyzSRaST0CTrWyvgwD+0OlSNZQoxkO4inzvxof7EadKinKFqrB7B1Hnvd977oQfi74RgHrXUFqNlzBLTKZApfxkaJDwAZ8+jxMy4WJpbSeioB+6m0DSJmbFa49Jo5IPqi0Lcq4hh1lFTbRY147DMTiPlOC2GOTwfe2mRsM+antGYD8K72tJgEN9BMON9kT5v04/GqrEcW73XCrSB6afG1rDyozrj1JNL46gGLo6QIKp2BVw0qvzWjG9kpUBWh2PR43qGK5DZmM+4LWNmPOvc0ZDOMi1HiZax3bHKQhKuevNEhXoB/lZ89pR/FrNeLWMMH+oNCbKKXQGHo4lGzORUITWuLkna+SfLqTH7urY5yWbjj8bKQEw5AvZhetDGgJYA7iRjr+PkYZVobDXnys4cq50I3XDOlccw0y6N1f81saZxNkNNJ6tnxlpS9pKfLew1e8LNJU5/SItE4tZCi61qGyMvwl3gNxZEmhZDOlcBLSaU6WQzzr6sXPkEAAD//y5hkgwAAAAGSURBVAMA6u39PVfgWiAAAAAASUVORK5CYII="
-              />
+            <button type="button" id="btn-lavagem-completa">
+             <img src="car-wash.png" alt="lavagem-completa-img">
               <b>Lavagem completa</b>
               <strong>DESDE <br>30€</strong>
             </button>
           </div>
           <div class="escolhas">
+            <button type="button" id="btn-lavagem-simples">
+              <img
+                src="car-wash.png" alt="lavagem-simples-img"
+              />
+              <b>Lavagem Simples</b>
+              <strong>DESDE <br>15€</strong>
+            </button>
+            <div class="escolhas">
+              <button type="button" id="btn-polimento">
+                <img
+                  src="car-polish.png"
+                  
+                />
+                <b>Polimento</b>
+                <strong>DESDE<br>300€</strong>
+              </button>
+            </div>
+          </div>
+          <div class="escolhas">
             <button type="button" id="btn-farol">
               <img src="farol.png" alt="farol-img" />
               <b>Revitalização de Faróis</b>
-              <strong>50€</strong>
-            </button>
-          </div>
-          <div class="escolhas">
-            <button type="button" id="btn-polimento">
-              <img
-                src="https://mrtautospa.com/wp-content/uploads/2025/03/Icon-3.png"
-                
-              />
-              <b>Polimento</b>
-              <strong>100€</strong>
+              <strong> DESDE<br>60€</strong>
             </button>
           </div>
           <div class="escolhas">
             <button type="button" id="btn-estofe">
-              <img src="limpar.png" alt="estofe-img" />
-              <b>Estofe</b>
-              <strong>80€</strong>
+              <img src="seat.png" alt="estofe-img" />
+              <b>Lavagem de Estofos</b>
+              <strong>DESDE<br>80€</strong>
+            </button>
+          </div>
+          <div class="escolhas">
+            <button type="button" id="btn-ozonio">
+             <img src="ozone.png" alt="ozonio-img">
+              <b>Higienização de Ozônio</b>
+              <strong>DESDE<br>30€</strong>
+            </button>
+          </div>
+          <div class="escolhas"> 
+            <button type="button" id="btn-higienizacao">
+              <img src="cleaning-service.png" alt="estofe-img" />
+              <b>Higienização</b>
+              <strong>DESDE<br>180€</strong>
+            </button>
+          </div>
+          <div class="escolhas">
+            <button type="button" id="btn-vitrificacao">
+              <img src="glass-cleaning.png" alt="estofe-img" />
+              <b>Vitrificação</b>
+              <strong>DESDE<br>600€</strong>
+            </button>
+          </div>
+          <div class="escolhas">
+            <button type="button" id="btn-descontaminacao">
+              <img src="touchup.png" alt="estofe-img" />
+              <b>Descontaminação de Pintura</b>
+              <strong>DESDE<br>80€</strong>
             </button>
           </div>
         </div>
@@ -123,18 +158,31 @@
           <div class="horarios">
             <div class="hora1">
               <div class="horas"><button type="button">09:00</button></div>
-              <div class="horas"><button type="button">11:00</button></div>
+              <div class="horas"><button type="button">09:30</button></div>
               <div class="horas"><button type="button">10:00</button></div>
+              <div class="horas"><button type="button">10:30</button></div>
             </div><br>
             <div class="hora2">
+              <div class="horas"><button type="button">11:00</button></div>
+              <div class="horas"><button type="button">11:30</button></div>
               <div class="horas"><button type="button">12:00</button></div>
-              <div class="horas"><button type="button">14:00</button></div>
-              <div class="horas"><button type="button">15:00</button></div>
+              <div class="horas"><button type="button">12:30</button></div>
             </div><br>
             <div class="hora3">
+              <div class="horas"><button type="button">14:00</button></div>
+              <div class="horas"><button type="button">14:30</button></div>
+              <div class="horas"><button type="button">15:00</button></div>
+              <div class="horas"><button type="button">15:30</button></div>
+            </div><br>
+            <div class="hora4">
               <div class="horas"><button type="button">16:00</button></div>
+              <div class="horas"><button type="button">16:30</button></div>
               <div class="horas"><button type="button">17:00</button></div>
+              <div class="horas"><button type="button">17:30</button></div>
+            </div><br>
+            <div class="hora5">
               <div class="horas"><button type="button">18:00</button></div>
+              <div class="horas"><button type="button">18:30</button></div>
             </div>
           </div>
         </div>
@@ -145,27 +193,34 @@
             />
             <p>Resumo da marcação</p>
           </div>
-          <div id="resumo-lavagem">
+          <div id="resumo-lavagem-completa">
             <img src="https://i.pinimg.com/1200x/d9/94/00/d99400d1f43ff617dc0e1cb31efb7329.jpg" alt=""
             width="100px">
-            <p>Lavagem completa</p>
+            <p>Lavagem Completa</p>
             <label for="">Qual o tipo do carro?</label>
            <select name="lavagem" id="lavagem-select">
+             <option value="sedan">Sedan</option>
             <option value="suv">Suv</option>
             <option value="carrinha">Carrinha</option>
-            <option value="sedan">Sedan</option>
            </select>
             <button type="button" class="remove-serv">Remover Serviço</button>
-
             <b id="preco-lavagem"> DESDE 30€</b>
           </div>
+
+          <div id="resumo-lavagem-simples">
+            <img src="https://i.pinimg.com/736x/17/f8/27/17f82706d3e929ce9b3c140789201d25.jpg" alt=""
+            width="100px">
+            <p>Lavagem Simples</p>
+            <button type="button" class="remove-serv">Remover Serviço</button>
+            <b> DESDE 15€</b>
+          </div>
+
           <div id="resumo-farol">
             <img src="https://i.pinimg.com/1200x/54/7b/01/547b01c7fa3b54fbd7e204969b96dbc3.jpg" alt=""
             width="100px">
             <p>Revialização de faróis</p>
            <button type="button" class="remove-serv">Remover Serviço</button>
-
-            <b>50€</b>
+            <b> DESDE 60€</b>
           </div>
           <div id="resumo-polimento">
             <img src="https://i.pinimg.com/1200x/0f/e9/cd/0fe9cd69c6a93142b8b3b2a03b7ed3e0.jpg" alt=""
@@ -173,15 +228,47 @@
             <p>Polimento</p>
            <button type="button" class="remove-serv">Remover Serviço</button>
 
-            <b>100€</b>
+            <b> DESDE 300€</b>
           </div>
           <div id="resumo-estofe">
             <img src="https://i.pinimg.com/736x/19/60/0b/19600b3f44383f8bae689e96d571f440.jpg"
             width="100px">
-            <p>Estofe</p>
+            <p>Lavagem de Estofe</p>
             <button type="button" class="remove-serv">Remover Serviço</button>
 
-            <b>80€</b>
+            <b> DESDE 80€</b>
+          </div>
+          <div id="resumo-ozonio">
+            <img src="https://i.pinimg.com/736x/7a/eb/6c/7aeb6c5912380de8598ab7fd1c29c690.jpg"
+            width="100px">
+            <p>Higienização de Ozônio</p>
+            <button type="button" class="remove-serv">Remover Serviço</button>
+
+            <b> DESDE 30€</b>
+          </div>
+          <div id="resumo-higienizacao">
+            <img src="https://i.pinimg.com/736x/b7/97/87/b797879e854859ab15ad84931091d7a7.jpg"
+            width="100px">
+            <p>Higienização</p>
+            <button type="button" class="remove-serv">Remover Serviço</button>
+
+            <b> DESDE 180€</b>
+          </div>
+          <div id="resumo-vitrificacao">
+            <img src="https://i.pinimg.com/736x/bb/1c/bc/bb1cbc3e91f1333b6a31cc87d6904a28.jpg"
+            width="100px">
+            <p>Vitrificação</p>
+            <button type="button" class="remove-serv">Remover Serviço</button>
+
+            <b> DESDE 600€</b>
+          </div>
+          <div id="resumo-descontaminacao">
+            <img src="https://i.pinimg.com/736x/be/43/4c/be434c41dc52b3453e26f3a2db13a4cd.jpg"
+            width="100px">
+            <p>Descontaminação de Pintura</p>
+            <button type="button" class="remove-serv">Remover Serviço</button>
+
+            <b> DESDE 80€</b>
           </div>
 
           <div id="dt-confirm">
