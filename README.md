@@ -30,7 +30,7 @@ The platform provides customers with an intuitive way to explore available servi
 ### Calendar
 ![WD Lavagem Calendar](assets/screenshots/WD-Calendario1.png)
 
-![WD Lavagem Calendar](assets/screenshots/WD-Calendario2.png)
+![WD Lavagem Calendar](assets/screenshots/WD-Calendario2png)
 
 
 ## ✨ Features
