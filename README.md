@@ -9,14 +9,28 @@ The platform provides customers with an intuitive way to explore available servi
 
 ## 📸 Project Preview
 
-![WD Lavagem Preview](assets/screenshots/WD-Página-Inicial)
-![WD Lavagem Preview](assets/screenshots/WD-Serviços)
-![WD Lavagem Preview](assets/screenshots/WD-Marcação)
-![WD Lavagem Preview](assets/screenshots/WD-Resumo-Marcação)
-![WD Lavagem Preview](assets/screenshots/WD-Dashboard)
-![WD Lavagem Preview](assets/screenshots/WD-Dashboard-Marcação)
-![WD Lavagem Preview](assets/screenshots/WD-Calendario1)
-![WD Lavagem Preview](assets/screenshots/WD-Calendario2)
+### Homepage
+![WD Lavagem Homepage](assets/screenshots/WD-P%C3%A1gina-Inicial.png)
+
+### Services
+![WD Lavagem Services](assets/screenshots/WD-Servi%C3%A7os.png)
+
+### Booking System
+![WD Lavagem Booking](assets/screenshots/WD-Marca%C3%A7%C3%A3o.png)
+
+### Booking Summary
+![WD Lavagem Booking Summary](assets/screenshots/WD-Resumo-Marca%C3%A7%C3%A3o.png)
+
+### Admin Dashboard
+![WD Lavagem Dashboard](assets/screenshots/WD-Dashboard.png)
+
+### Appointment Management
+![WD Lavagem Dashboard Appointments](assets/screenshots/WD-Dashboard-Marca%C3%A7%C3%A3o.png)
+
+### Calendar
+![WD Lavagem Calendar](assets/screenshots/WD-Calendario1.png)
+
+![WD Lavagem Calendar](assets/screenshots/WD-Calendario2.png)
 
 
 ## ✨ Features
