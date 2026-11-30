@@ -28,9 +28,9 @@ The platform provides customers with an intuitive way to explore available servi
 ![WD Lavagem Dashboard Appointments](assets/screenshots/WD-Dashboard-Marca%C3%A7%C3%A3o.png)
 
 ### Calendar
-![WD Lavagem Calendar](assets/screenshots/WD-Calendario1.png)
+![Calendário 1](assets/screenshots/WD-%20Calendario1.png)
 
-![WD Lavagem Calendar](assets/screenshots/WD-Calendario2png)
+![Calendário 2](assets/screenshots/WD-%20Calendario2.png)
 
 
 ## ✨ Features
