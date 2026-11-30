@@ -1,42 +1,68 @@
-## 🚗 WD Lavagem
-Booking platform for a car wash service.
 
-## 📌 About the project
-WD Lavagem is a web application that allows customers to book car wash services online and manage appointment information.
+# 🚗 WD Lavagem
+
+### Car Wash Booking Platform
+
+WD Lavagem is a web application designed to simplify the booking process for car wash services.
+
+The platform provides customers with an intuitive way to explore available services, select appointment dates and times, and submit booking requests.
+
+## 📸 Project Preview
+
+![WD Lavagem Preview](assets/screenshots/wd-lavagem-preview.png)
 
 ## ✨ Features
-Service selection
-Online booking
-Appointment scheduling
-Customer registration
-Responsive design
-🛠️ Technologies
-HTML5
-CSS3
-JavaScript
-Supabase
-Git
-## 📸 Screenshots
-[images]
 
-## 🚀 Live Demo
-[link]
+- Online appointment booking
+- Car wash service selection
+- Date and time selection
+- Customer information management
+- Supabase database integration
+- Responsive user interface
+- Appointment scheduling
 
-## 💻 Installation
-git clone ... cd ...
+## 🛠️ Tech Stack
 
-## 🧠 What I learned
-During this project I improved my knowledge of:
+| Technology | Purpose |
+|---|---|
+| HTML5 | Structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Application logic and functionality |
+| Supabase | Database integration |
+| Git & GitHub | Version control |
 
-JavaScript DOM manipulation
-Form validation
-Database integration
-Responsive design
-Git version control
+## 📂 Project Structure
 
-## 🔮 Future improvements
-Authentication
-Admin dashboard
-Booking management
-Email notifications
-Automated testing
+```text
+WD-Lavagem/
+├── Inicial/
+├── Marcação/
+├── Dashboard/
+├── assets/
+└── README.md
+```
+
+## 🧠 Development Highlights
+
+This project allowed me to work on practical web development challenges, including:
+
+- JavaScript DOM manipulation
+- Form validation
+- Database integration with Supabase
+- Handling customer and appointment data
+- Date and time selection
+- Responsive web design
+
+## 🔮 Future Improvements
+
+- Complete the administration dashboard
+- Improve appointment management
+- Implement user authentication
+- Add email notifications
+- Introduce automated testing
+
+## 👨‍💻 Author
+
+**Davi Moreira**
+
+[GitHub](https://github.com/Davizin16) · [LinkedIn](https://www.linkedin.com/in/davi-moreira-a3b596450/)
