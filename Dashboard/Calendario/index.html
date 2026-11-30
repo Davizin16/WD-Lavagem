@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendário | WD Lavagem</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <aside>
+      <img src="wd-lavagem-transparente.png" alt="" width="200px" />
+      <div class="btn-aside">
+        <a href="../Visao-Geral/index.html">
+          <button>
+            <img
+              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABHUlEQVR4AeyU7RGCMAyGqZPoJjIKkziKo8goboLPm2v5aAuEO7zzh17StKF9nzYUL82Xf78DGIbhir+iX70Hd50AUQk+Eb1HF0g5htu2C8jE38jJJe6CbAJy8RDCDUCLuyGrgBXxJoQgcTekClgTZ+dmRyAFYE/cCDReyALgFUffzAMZAZm4aq0XakJbzQyiacXtGgE8feC654RjFiFpkSD6Zmw8B1ji7GYEsIsODzmA0t1xfVSEhSlXnFgauK6xSY0AG9UbHbcQYqpyKivddfMAVFO9dDY2WZQUJHbrwQOor3Rm/4DdQtVKpH/LJl3IpJDGKeb5OLa1sW+hBuh4Ukwkt2c9E7SWMFkB4CL2+A0/ai0LBJnU6RUAcqfaBwAA//+kbnGsAAAABklEQVQDABF4qDEzJVSnAAAAAElFTkSuQmCC"
+            />Visão Geral
+          </button>
+        </a>
+      </div>
+      <div class="btn-aside">
+        <a href="index.html">
+          <button>
+            <img
+              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA0klEQVR4AcRSgQ3CMAwDLoFPxmWIS3hln8Anw+6WKY0yVY22pYqXtklqp93tcvDIJZiWsdXkEp624tw/twMoGoAvUIwKiLJwPowRKsTagXsC28ELgTsQNdZ+dLElqNh1YsecJGu6JVgDe01cgmtweKJcAi8xupdLIL+fqG+tJU/73A7krUVRay152ud20LpzG9fKZZ7bQevObVxUa5/bgVYSndsORh4kj9frWQuUM+CLWYI3dqsErHvsh2SeATdbRYBHG4EnELUHCiuBFcHMue/3DwAA//9nQZJDAAAABklEQVQDAAw2tjE/E0TwAAAAAElFTkSuQmCC"
+            />Marcações
+          </button>
+        </a>
+      </div>
+      <div class="btn-aside">
+        <a href="../Calendario/index.html">
+          <button>
+            <img
+              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA0klEQVR4AcRSgQ3CMAwDLoFPxmWIS3hln8Anw+6WKY0yVY22pYqXtklqp93tcvDIJZiWsdXkEp624tw/twMoGoAvUIwKiLJwPowRKsTagXsC28ELgTsQNdZ+dLElqNh1YsecJGu6JVgDe01cgmtweKJcAi8xupdLIL+fqG+tJU/73A7krUVRay152ud20LpzG9fKZZ7bQevObVxUa5/bgVYSndsORh4kj9frWQuUM+CLWYI3dqsErHvsh2SeATdbRYBHG4EnELUHCiuBFcHMue/3DwAA//9nQZJDAAAABklEQVQDAAw2tjE/E0TwAAAAAElFTkSuQmCC"
+            />Calendário
+          </button>
+        </a>
+      </div>
+      <div class="btn-aside">
+        <button>
+          <img src="chave-inglesa.png" alt="" width="30px" />Serviços
+        </button>
+      </div>
+    </aside>
+
+    <header>
+      <h1>Calendário</h1>
+      <p>Acompanhe as marcações do mês</p>
+
+      <button class="botao-hoje" type="button">Ir para hoje</button>
+    </header>
+    <main class="conteudo">
+      <section class="resumos" aria-label="Resumo do mês">
+        <article class="cartao-resumo">
+          <span class="resumo-rotulo">Marcações no mês</span>
+          <strong id="total-marcacoes">0</strong>
+          <span class="resumo-nota">Inclui todos os estados</span>
+        </article>
+
+        <article class="cartao-resumo">
+          <span class="resumo-rotulo">Serviços concluídos</span>
+          <strong id="total-concluidas">0</strong>
+          <span class="resumo-nota">Neste mês</span>
+        </article>
+
+        <article class="cartao-resumo destaque">
+          <span class="resumo-rotulo">Faturamento realizado</span>
+          <strong id="faturamento-mes">0,00 €</strong>
+          <span class="resumo-nota">Soma das marcações concluídas</span>
+        </article>
+      </section>
+
+      <section class="painel-calendario" aria-label="Calendário mensal">
+        <div class="calendario-cabecalho">
+          <div>
+            <p class="sobretitulo">AGENDA</p>
+            <h2 id="mes-atual">A carregar…</h2>
+          </div>
+
+          <div class="navegacao-mes">
+            <button
+              id="mes-anterior"
+              class="botao-seta"
+              type="button"
+              aria-label="Mês anterior"
+            >
+              <
+            </button>
+            <button
+              id="mes-seguinte"
+              class="botao-seta"
+              type="button"
+              aria-label="Mês seguinte"
+            >
+              >
+            </button>
+          </div>
+        </div>
+
+        <div class="legenda" aria-label="Legenda dos estados">
+          <span><i class="ponto pendente"></i>Pendente</span>
+          <span><i class="ponto concluido"></i>Concluída</span>
+          <span><i class="ponto cancelado"></i>Cancelada</span>
+        </div>
+
+        <div class="calendario-grade" id="calendario-grade"></div>
+      </section>
+
+      <section class="painel-dia">
+        <div class="dia-cabecalho">
+          <div>
+            <p class="sobretitulo">DETALHES DO DIA</p>
+            <h2 id="dia-selecionado">Selecione um dia</h2>
+          </div>
+          <span id="quantidade-dia" class="contador-dia">0 marcações</span>
+        </div>
+
+        <div id="lista-dia" class="lista-dia">
+          <p class="mensagem-vazia">A carregar marcações…</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../../supabase.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
