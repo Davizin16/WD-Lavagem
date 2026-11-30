@@ -9,7 +9,15 @@ The platform provides customers with an intuitive way to explore available servi
 
 ## 📸 Project Preview
 
-![WD Lavagem Preview](assets/screenshots/wd-lavagem-preview.png)
+![WD Lavagem Preview](assets/screenshots/WD-Página-Inicial)
+![WD Lavagem Preview](assets/screenshots/WD-Serviços)
+![WD Lavagem Preview](assets/screenshots/WD-Marcação)
+![WD Lavagem Preview](assets/screenshots/WD-Resumo-Marcação)
+![WD Lavagem Preview](assets/screenshots/WD-Dashboard)
+![WD Lavagem Preview](assets/screenshots/WD-Dashboard-Marcação)
+![WD Lavagem Preview](assets/screenshots/WD-Calendario1)
+![WD Lavagem Preview](assets/screenshots/WD-Calendario2)
+
 
 ## ✨ Features
 
