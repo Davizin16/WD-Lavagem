@@ -87,6 +87,10 @@ header p {
 .botao-hoje {
   min-height: 42px;
   padding: 0 16px;
+  margin-left: 1200px;
+  box-shadow: 0rem 8px 20px black;
+  margin-bottom: 20px;
+  margin-top: 0;
 }
 
 .botao-hoje:hover,
@@ -277,7 +281,7 @@ header p {
   height: 27px;
   place-items: center;
   border-radius: 50%;
-  color: #fff;
+  color: #222;
   background: var(--vermelho);
 }
 
