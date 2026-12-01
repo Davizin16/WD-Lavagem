@@ -38,9 +38,11 @@
         </a>
       </div>
       <div class="btn-aside">
-        <button>
-          <img src="chave-inglesa.png" alt="" width="30px" />Serviços
-        </button>
+        <a href="../Servicos/index.html">
+          <button type="button">
+            <img src="chave-inglesa.png" alt="" width="30px" />Serviços
+          </button>
+        </a>
       </div>
     </aside>
 
@@ -48,7 +50,7 @@
       <h1>Calendário</h1>
       <p>Acompanhe as marcações do mês</p>
 
-      <button class="botao-hoje" type="button">Ir para hoje</button>
+      <button id="botao-hoje" class="botao-hoje" type="button">Ir para hoje</button>
     </header>
     <main class="conteudo">
       <section class="resumos" aria-label="Resumo do mês">
@@ -115,6 +117,7 @@
           </div>
           <span id="quantidade-dia" class="contador-dia">0 marcações</span>
         </div>
+        <p class="faturamento-dia">Faturamento realizado neste dia: <strong id="faturamento-dia">0,00 €</strong></p>
 
         <div id="lista-dia" class="lista-dia">
           <p class="mensagem-vazia">A carregar marcações…</p>

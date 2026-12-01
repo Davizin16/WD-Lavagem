@@ -36,6 +36,12 @@ function obterServicos(marcacao) {
 let todasMarcacoes = [];
 
 async function iniciarPagina() {
+  const { data: sessao, error: erroSessao } = await supabaseClient.auth.getSession();
+  if (erroSessao || !sessao.session) {
+    window.location.replace("../Visao-Geral/index.html");
+    return;
+  }
+
   const filtro = document.getElementById("filtro");
 
   filtro?.addEventListener("change", () => {
@@ -92,8 +98,7 @@ function mostrarTodasMarcacoes(marcacoes) {
     if (filtro === "pendente") {
       return (
         !estado.includes("conclu") &&
-        !estado.includes("cancel") &&
-        estado.includes("")
+        !estado.includes("cancel")
       );
     }
     if (filtro === "concluido") return estado.includes("conclu");
@@ -132,7 +137,9 @@ function mostrarTodasMarcacoes(marcacoes) {
       ? new Date(`${dataOriginal}T12:00:00`).toLocaleDateString("pt-PT")
       : "—";
 
-    const estadoOriginal = String(marcacao.status || "Pendente");
+    const estadoOriginal = marcacao["cancelado-pelo-cliente"]
+      ? "Cancelado pelo cliente"
+      : String(marcacao.status || "Pendente");
     const estadoNormalizado = normalizar(estadoOriginal);
 
     let classeEstado = "Pendente";

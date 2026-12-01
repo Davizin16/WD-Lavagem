@@ -42,6 +42,9 @@ The platform provides customers with an intuitive way to explore available servi
 - Supabase database integration
 - Responsive user interface
 - Appointment scheduling
+- Customer appointment lookup and cancellation
+- Admin calendar blocks for days and time slots
+- Monthly and daily revenue totals based on completed appointments
 
 ## 🛠️ Tech Stack
 
@@ -60,9 +63,18 @@ WD-Lavagem/
 ├── Inicial/
 ├── Marcação/
 ├── Dashboard/
+│   ├── Calendario/
+│   ├── Marcacoes/
+│   ├── Servicos/
+│   └── Visao-Geral/
+├── supabase/migrations/
 ├── assets/
 └── README.md
 ```
+
+## Supabase setup before publishing
+
+Run `supabase/migrations/202612010001_agenda_e_cancelamentos.sql` once in the Supabase SQL Editor. It adds the appointment total, calendar blocking table and RPC functions used by booking and cancellation.
 
 ## 🧠 Development Highlights
 

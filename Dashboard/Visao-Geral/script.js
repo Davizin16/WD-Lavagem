@@ -122,7 +122,7 @@ function atualizarCartoes(marcacoes) {
   const proximaSegundaISO = dataLocalISO(proximaSegunda);
 
   const ativas = marcacoes.filter(
-    (marcacao) => normalizar(marcacao.status) !== "cancelada",
+    (marcacao) => !normalizar(marcacao.status).includes("cancel"),
   );
 
   const totalHoje = ativas.filter(
@@ -134,27 +134,11 @@ function atualizarCartoes(marcacoes) {
     return data >= segundaISO && data < proximaSegundaISO;
   }).length;
 
-  const precos = {
-    "lavagem completa": 30,
-    "lavagem completa - suv": 40,
-    "lavagem completa - carrinha": 50,
-    "lavagem completa - sedan": 30,
-    "revitalizacao de farois": 60,
-    "lavagem simples": 15,
-    "lavagem de estofos": 80,
-    polimento: 300,
-    higienizacao: 180,
-    vitrificacao: 600,
-    "descontaminacao de pintura": 80,
-    "higienizacao de ozonio": 30,
-  };
-
   const receita = ativas.reduce((total, marcacao) => {
-    const subtotal = obterServicos(marcacao).reduce((soma, servico) => {
-      return soma + (precos[normalizar(servico)] || 0);
-    }, 0);
-
-    return total + subtotal;
+    const valor = Number(
+      marcacao["valor-total"] ?? marcacao.valor_total ?? marcacao.valor ?? 0,
+    );
+    return total + (Number.isFinite(valor) ? valor : 0);
   }, 0);
 
   const concluidos = marcacoes.filter((marcacao) =>
@@ -175,7 +159,7 @@ function criarGraficos(marcacoes) {
   const contagemServicos = {};
 
   marcacoes.forEach((marcacao) => {
-    if (normalizar(marcacao.status) === "cancelada") return;
+    if (normalizar(marcacao.status).includes("cancel")) return;
 
     const dataServico = obterData(marcacao);
     if (!dataServico) return;
@@ -246,7 +230,8 @@ function mostrarProximasMarcacoes(marcacoes) {
 
       return (
         data >= hojeISO &&
-        !["cancelada", "concluida", "concluido"].includes(status)
+        !status.includes("cancel") &&
+        !status.includes("conclu")
       );
     })
     .sort((a, b) => {

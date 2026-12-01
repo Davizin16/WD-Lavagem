@@ -78,6 +78,12 @@ function obterValor(marcacao) {
 }
 
 async function iniciarCalendario() {
+  const { data: sessao, error: erroSessao } = await supabaseClient.auth.getSession();
+  if (erroSessao || !sessao.session) {
+    window.location.replace("../Visao-Geral/index.html");
+    return;
+  }
+
   document.getElementById("mes-anterior")?.addEventListener("click", () => {
     mesExibido = new Date(
       mesExibido.getFullYear(),
@@ -102,13 +108,6 @@ async function iniciarCalendario() {
     dataSelecionada = dataISO(hoje);
     carregarMes();
   });
-
-  if (!window.supabaseClient) {
-    mostrarErro(
-      "Não encontrei o cliente Supabase. Verifique o arquivo supabase.js.",
-    );
-    return;
-  }
 
   await carregarMes();
 }
@@ -274,6 +273,18 @@ function mostrarMarcacoesDoDia() {
     .filter((marcacao) => obterData(marcacao) === dataSelecionada)
     .sort((a, b) => obterHora(a).localeCompare(obterHora(b)));
 
+  const receitaDia = doDia
+    .filter((marcacao) => tipoEstado(marcacao) === "concluido")
+    .reduce((total, marcacao) => total + obterValor(marcacao), 0);
+
+  const campoReceitaDia = document.getElementById("faturamento-dia");
+  if (campoReceitaDia) {
+    campoReceitaDia.textContent = new Intl.NumberFormat("pt-PT", {
+      style: "currency",
+      currency: "EUR",
+    }).format(receitaDia);
+  }
+
   contador.textContent = `${doDia.length} ${doDia.length === 1 ? "marcação" : "marcações"}`;
 
   if (doDia.length === 0) {
@@ -310,7 +321,9 @@ function mostrarMarcacoesDoDia() {
 
     const estado = document.createElement("span");
     estado.className = `etiqueta-estado ${tipoEstado(marcacao)}`;
-    estado.textContent = marcacao.status || "pendente";
+    estado.textContent = marcacao["cancelado-pelo-cliente"]
+      ? "Cancelado pelo cliente"
+      : marcacao.status || "pendente";
 
     linha.append(hora, detalhes, estado);
     lista.appendChild(linha);

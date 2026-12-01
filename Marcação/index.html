@@ -53,6 +53,7 @@
             <label for="telefone">Telefone de contacto</label>
             <input type="tel"
             placeholder="Numero de telemóvel" id="telefone"
+            autocomplete="tel"
             required>
           </div>
           <div class="email-div">
@@ -279,11 +280,24 @@
           </div>
           <div id="hr-confirm">
             <p>Hora:</p>
-            <button type="submit" id="conf-btn">Confirmar -></button>
+             <p class="total-confirmacao">Total estimado: <strong id="total-marcacao">0,00 €</strong></p>
+             <button type="submit" id="conf-btn">Confirmar -></button>
           </div>
                 </div>
                 </form>
         </div>
+      <section class="area-cliente" aria-labelledby="titulo-area-cliente">
+        <h2 id="titulo-area-cliente">Consultar ou cancelar uma marcação</h2>
+        <p>Indique o telefone e o e-mail usados na marcação. Só aparecem marcações futuras ainda pendentes.</p>
+        <form id="form-consultar-marcacoes" class="form-consulta-cliente">
+          <label for="telefone-consulta">Telefone</label>
+          <input id="telefone-consulta" type="tel" autocomplete="tel" required>
+          <label for="email-consulta">E-mail</label>
+          <input id="email-consulta" type="email" autocomplete="email" required>
+          <button type="submit">Procurar marcações</button>
+        </form>
+        <div id="marcacoes-cliente-lista" aria-live="polite"></div>
+      </section>
       <!-- ==========================
                QUALIDADES
           ==========================-->

@@ -1,290 +1,424 @@
-document.addEventListener("DOMContentLoaded", async function () {
-  const { data, error } = await supabaseClient.from("servicos").select("*");
+document.addEventListener("DOMContentLoaded", iniciarMarcacao);
 
-  if (error) {
-    console.error("Erro ao consultar os serviços:", error);
-  } else {
-    console.log("Serviços recebidos do Supabase:", data);
+const servicosDaPagina = [
+  ["resumo-lavagem-completa", "Lavagem Completa", "btn-lavagem-completa"],
+  ["resumo-lavagem-simples", "Lavagem Simples", "btn-lavagem-simples"],
+  ["resumo-farol", "Revitalização de Faróis", "btn-farol"],
+  ["resumo-polimento", "Polimento", "btn-polimento"],
+  ["resumo-estofe", "Lavagem de Estofos", "btn-estofe"],
+  ["resumo-ozonio", "Higienização de Ozônio", "btn-ozonio"],
+  ["resumo-higienizacao", "Higienização", "btn-higienizacao"],
+  ["resumo-vitrificacao", "Vitrificação", "btn-vitrificacao"],
+  ["resumo-descontaminacao", "Descontaminação de Pintura", "btn-descontaminacao"],
+];
+
+let precosServicos = new Map();
+
+function normalizar(texto = "") {
+  return String(texto)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLowerCase();
+}
+
+function digitos(texto = "") {
+  return String(texto).replace(/\D/g, "");
+}
+
+function dataLocalISO(data) {
+  const ano = data.getFullYear();
+  const mes = String(data.getMonth() + 1).padStart(2, "0");
+  const dia = String(data.getDate()).padStart(2, "0");
+  return ano + "-" + mes + "-" + dia;
+}
+
+async function iniciarMarcacao() {
+  if (typeof supabaseClient === "undefined") {
+    alert("Não foi possível ligar ao Supabase.");
+    return;
   }
-  const lavagemCompleta = document.getElementById("btn-lavagem-completa");
-  const lavagemSimples = document.getElementById("btn-lavagem-simples");
-  const polimento = document.getElementById("btn-polimento");
-  const farol = document.getElementById("btn-farol");
-  const estofe = document.getElementById("btn-estofe");
-  const ozonio = document.getElementById("btn-ozonio");
-  const higienizacao = document.getElementById("btn-higienizacao");
-  const vitrificacao = document.getElementById("btn-vitrificacao");
-  const descontaminacao = document.getElementById("btn-descontaminacao");
-  const btRemoveServico = document.querySelectorAll(".remove-serv");
 
-  // aparecere resumo da lavagem
-  lavagemCompleta.addEventListener("click", function () {
-    const resumoMarcLavagem = document.getElementById(
-      "resumo-lavagem-completa",
-    );
-    resumoMarcLavagem.classList.add("resumo-lavagem-completa");
-    resumoMarcLavagem.style.display = "flex";
-  });
-  const precosPorTipo = {
-    suv: 40,
-    carrinha: 50,
-    sedan: 30,
-  };
-  lavagemSimples.addEventListener("click", function () {
-    const resumoMarcLavagem = document.getElementById("resumo-lavagem-simples");
-    resumoMarcLavagem.classList.add("resumo-lavagem-simles");
-    resumoMarcLavagem.style.display = "flex";
-  });
+  const form = document.getElementById("form-marcacao");
+  const campoData = document.getElementById("data");
+  const campoTelefone = document.getElementById("telefone");
+  const campoEmail = document.getElementById("email-cliente");
+  const campoNome = document.getElementById("nome");
+  const seletorCarro = document.getElementById("lavagem-select");
+  const textoData = document.querySelector("#dt-confirm p");
+  const textoHora = document.querySelector("#hr-confirm p");
+  const botoesHora = [...document.querySelectorAll(".horarios button")];
 
-  const selectLavagem = document.getElementById("lavagem-select");
-  const precoLavagem = document.getElementById("preco-lavagem");
+  if (!form || !campoData || !campoTelefone || !campoEmail || !campoNome) return;
 
-  function atualizarPrecoLavagem() {
-    const preco = precosPorTipo[selectLavagem.value];
-    precoLavagem.textContent =
-      preco == null ? "Selecione o tipo de carro" : `Preço: ${preco} €`;
-  }
-  selectLavagem.addEventListener("change", atualizarPrecoLavagem);
-  atualizarPrecoLavagem();
+  campoData.min = dataLocalISO(new Date());
 
-  // aparecer resumo do farol
-  farol.addEventListener("click", function () {
-    const resumoMarcFarol = document.getElementById("resumo-farol");
-    resumoMarcFarol.classList.add("resumo-farol");
-    resumoMarcFarol.style.display = "flex";
-  });
+  await carregarPrecos();
+  restaurarCliente();
 
-  // aparecer resumo polimento
-  polimento.addEventListener("click", function () {
-    const resumoMarcPolimento = document.getElementById("resumo-polimento");
-    resumoMarcPolimento.classList.add("resumo-polimento");
-    resumoMarcPolimento.style.display = "flex";
-  });
+  servicosDaPagina.forEach(([idResumo, nome, idBotao]) => {
+    const botao = document.getElementById(idBotao);
+    const resumo = document.getElementById(idResumo);
+    if (!botao || !resumo) return;
 
-  // aparecer resumo estofe
+    botao.addEventListener("click", () => {
+      resumo.style.display = "flex";
+      atualizarResumoPreco();
+    });
 
-  estofe.addEventListener("click", function () {
-    const resumoMarcEstofe = document.getElementById("resumo-estofe");
-    resumoMarcEstofe.classList.add("resumo-estofe");
-    resumoMarcEstofe.style.display = "flex";
-  });
-  // aparecer resumo ozonio
-
-  ozonio.addEventListener("click", function () {
-    const resumoMarcOzonio = document.getElementById("resumo-ozonio");
-    resumoMarcOzonio.classList.add("resumo-ozonio");
-    resumoMarcOzonio.style.display = "flex";
-  });
-  // aparecer resumo higienização
-
-  higienizacao.addEventListener("click", function () {
-    const resumoMarcHigienizacao = document.getElementById(
-      "resumo-higienizacao",
-    );
-    resumoMarcHigienizacao.classList.add("resumo-higienizacao");
-    resumoMarcHigienizacao.style.display = "flex";
-  });
-  // aparecer resumo vitrificação
-
-  vitrificacao.addEventListener("click", function () {
-    const resumoMarcVitrificacao = document.getElementById(
-      "resumo-vitrificacao",
-    );
-    resumoMarcVitrificacao.classList.add("resumo-vitrificacao");
-    resumoMarcVitrificacao.style.display = "flex";
-  });
-  // aparecer resumo descontaminação
-
-  descontaminacao.addEventListener("click", function () {
-    const resumoMarcDescontaminacao = document.getElementById(
-      "resumo-descontaminacao",
-    );
-    resumoMarcDescontaminacao.classList.add("resumo-descontaminacao");
-    resumoMarcDescontaminacao.style.display = "flex";
-  });
-
-  //remover serviço
-  btRemoveServico.forEach(function (botao) {
-    botao.addEventListener("click", function () {
-      const resumo = botao.closest(
-        "#resumo-lavagem-completa, #resumo-lavagem-simples, #resumo-farol, #resumo-polimento, #resumo-estofe, #resumo-ozonio, #resumo-higienizacao, #resumo-vitrificacao, #resumo-descontaminacao",
-      );
-
-      if (resumo) {
-        resumo.style.display = "none";
-      }
+    resumo.querySelector(".remove-serv")?.addEventListener("click", () => {
+      resumo.style.display = "none";
+      atualizarResumoPreco();
     });
   });
 
-  // mostrar a data escolhida
-  const campoData = document.getElementById("data");
-  const textoData = document.querySelector("#dt-confirm p");
-  campoData.addEventListener("change", async function () {
-    if (!campoData.value) return;
-    const [ano, mes, dia] = campoData.value.split("-");
-    textoData.textContent = `Data ${dia}/${mes}/${ano}`;
+  document.getElementById("lavagem-select")?.addEventListener("change", () => {
+    atualizarPrecoLavagem();
+    atualizarResumoPreco();
+  });
+
+  campoData.addEventListener("change", async () => {
+    if (textoData) {
+      const partes = campoData.value.split("-");
+      textoData.textContent = partes.length === 3
+        ? "Data: " + partes[2] + "/" + partes[1] + "/" + partes[0]
+        : "Data:";
+    }
+    limparHoraSelecionada();
     await atualizarHorariosDisponiveis();
   });
-  // mostrar a hora
 
-  const botoesHora = document.querySelectorAll(".horarios button");
-  const textoHora = document.querySelector("#hr-confirm p");
-
-  // CONSULTAR HORÁRIOS OCUPADOS
-  async function atualizarHorariosDisponiveis() {
-    const diaSelecionado = campoData.value;
-    console.log("Data Selecionada:", diaSelecionado);
-    if (!diaSelecionado) return;
-
-    const { data, error } = await supabaseClient.rpc("horarios_ocupados", {
-      data_escolhida: diaSelecionado,
-    });
-
-    console.log("marcaçopes encontradas:", data);
-    console.log("Erro:", error);
-    if (error) {
-      console.error("Erro ao consultar horários:", error);
-      return;
-    }
-
-    const horariosOcupados = data.map(function (marcacao) {
-      return marcacao.hora.slice(0, 5);
-    });
-
-    botoesHora.forEach(function (botao) {
-      const horaBotao = botao.textContent.trim();
-
-      if (horariosOcupados.includes(horaBotao)) {
-        botao.disabled = true;
-        botao.classList.add("horario-ocupado");
-
-        if (botao.classList.contains("hora-selecionada")) {
-          botao.classList.remove("hora-selecionada");
-          textoHora.textContent = "Hora:";
-        }
-      } else {
-        botao.disabled = false;
-        botao.classList.remove("horario-ocupado");
-      }
-    });
-  }
-
-  botoesHora.forEach(function (botao) {
+  botoesHora.forEach((botao) => {
     botao.type = "button";
-    botao.addEventListener("click", function () {
-      textoHora.textContent = `Hora: ${botao.textContent.trim()}`;
-      botoesHora.forEach(function (outroBotao) {
-        outroBotao.classList.remove("hora-selecionada");
-      });
+    botao.addEventListener("click", () => {
+      if (botao.disabled) return;
+      botoesHora.forEach((outro) => outro.classList.remove("hora-selecionada"));
       botao.classList.add("hora-selecionada");
+      if (textoHora) textoHora.textContent = "Hora: " + botao.textContent.trim();
     });
   });
 
-  // enviar dados
-  const form = document.getElementById("form-marcacao");
+  campoTelefone.addEventListener("blur", restaurarCliente);
+  campoTelefone.addEventListener("input", restaurarCliente);
 
-  form.addEventListener("submit", async function (event) {
-    event.preventDefault();
-    const nome = document.getElementById("nome").value.trim();
-    const emailCliente = document
-      .getElementById("email-cliente")
-      .value.trim()
-      .toLowerCase();
-    const telefone = document.getElementById("telefone").value.trim();
+  form.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+
+    const nome = campoNome.value.trim();
+    const email = campoEmail.value.trim().toLowerCase();
+    const telefone = campoTelefone.value.trim();
     const dia = campoData.value;
-
-    const botaoHoraSelecionado = document.querySelector(".hora-selecionada");
-    const hora = botaoHoraSelecionado?.textContent.trim();
-
-    const servicosSelecionados = [
-      ["resumo-lavagem-completa", "Lavagem Completa"],
-      ["resumo-lavagem-simples", "Lavagem Simples"],
-      ["resumo-farol", "Revitalização de Faróis"],
-      ["resumo-polimento", "Polimento"],
-      ["resumo-estofe", "Lavagem de Estofos"],
-      ["resumo-ozonio", "Higienização de Ozônio"],
-      ["resumo-higienizacao", "Higienização"],
-      ["resumo-vitrificacao", "Vitrificação"],
-      ["resumo-descontaminacao", "Descontaminação de Pintura"],
-    ];
-
-    const servicos = [];
-
-    servicosSelecionados.forEach(function ([id, nomeServico]) {
-      const elemento = document.getElementById(id);
-
-      if (elemento && elemento.style.display === "flex") {
-        servicos.push(nomeServico);
-      }
+    const horaBotao = document.querySelector(".horarios button.hora-selecionada");
+    const hora = horaBotao?.textContent.trim();
+    const escolhidos = servicosDaPagina.filter(([id]) => {
+      const resumo = document.getElementById(id);
+      return resumo && getComputedStyle(resumo).display !== "none";
     });
 
-    const temLavagem = servicos.includes("Lavagem Completa");
-    const tipoCarro = selectLavagem.value;
-
-    if (
-      !nome ||
-      !emailCliente ||
-      !telefone ||
-      !dia ||
-      !hora ||
-      servicos.length === 0
-    ) {
-      alert(
-        "Preencha nome, e-mail, telefone, data, hora e escolha um serviço.",
-      );
+    if (!nome || !email || !telefone || !dia || !hora || escolhidos.length === 0) {
+      alert("Preencha nome, e-mail, telefone, data, hora e escolha pelo menos um serviço.");
       return;
     }
 
-    if (temLavagem && !tipoCarro) {
-      alert("Selecione o tipo do carro para a lavagem.");
+    if (dia < dataLocalISO(new Date())) {
+      alert("Escolha uma data de hoje em diante.");
       return;
     }
 
-    const tipoCarroTexto = selectLavagem.selectedOptions[0].textContent
-      .trim()
-      .toUpperCase();
+    const lavagemSelecionada = escolhidos.some(([id]) => id === "resumo-lavagem-completa");
+    if (lavagemSelecionada && !seletorCarro?.value) {
+      alert("Selecione o tipo de carro para a lavagem completa.");
+      return;
+    }
 
-    const servicosParaSalvar = servicos.map((servico) =>
-      servico === "Lavagem Completa"
-        ? `${servico} - ${tipoCarroTexto}`
-        : servico,
-    );
+    const indisponiveis = await consultarHorariosIndisponiveis(dia);
+    if (!indisponiveis) return;
+    if (indisponiveis.diaBloqueado || indisponiveis.horas.has(hora)) {
+      alert("Esse horário já não está disponível. Escolha outro.");
+      await atualizarHorariosDisponiveis();
+      return;
+    }
 
-    const dadosMarcacao = {
+    let total = 0;
+    const nomesParaSalvar = [];
+
+    for (const [id, nomeServico] of escolhidos) {
+      if (id === "resumo-lavagem-completa") {
+        const tipoCarro = normalizar(seletorCarro.value);
+        const precoCarro = { sedan: 30, suv: 40, carrinha: 50 }[tipoCarro];
+        total += precoCarro;
+        nomesParaSalvar.push(nomeServico + " - " + seletorCarro.selectedOptions[0].textContent.trim());
+      } else {
+        const chave = normalizar(nomeServico);
+        const preco = precosServicos.get(chave);
+        if (preco == null) {
+          alert("Não encontrei o preço de " + nomeServico + " na tabela servicos do Supabase.");
+          return;
+        }
+        total += preco;
+        nomesParaSalvar.push(nomeServico);
+      }
+    }
+
+    const payload = {
       "nome-cliente": nome,
-      "email-cliente": emailCliente,
-      telefone: telefone,
+      "email-cliente": email,
+      telefone,
       "dia-marcado": dia,
       "hora-marcada": hora,
-      serviços: servicosParaSalvar.join(", "),
+      serviços: nomesParaSalvar.join(", "),
+      "valor-total": Number(total.toFixed(2)),
+      status: "pendente",
     };
 
-    console.log("Dados a enviar:", dadosMarcacao);
+    const botaoEnviar = form.querySelector('[type="submit"]');
+    if (botaoEnviar) botaoEnviar.disabled = true;
 
-    const { error } = await supabaseClient
-      .from("marcacoes")
-      .insert([dadosMarcacao]);
+    const { error } = await supabaseClient.from("marcacoes").insert([payload]);
 
+    if (botaoEnviar) botaoEnviar.disabled = false;
     if (error) {
-      console.error("Erro ao guardar a marcação:", error);
-      alert(`Não foi possível guardar: ${error.message}`);
+      console.error("Erro ao guardar marcação:", error);
+      alert("Não foi possível guardar a marcação: " + error.message);
       return;
     }
 
+    guardarCliente({ nome, email, telefone });
     alert("Marcação realizada com sucesso!");
-
     form.reset();
-
-    servicosSelecionados.forEach(function ([id]) {
-      document.getElementById(id).style.display = "none";
+    campoData.min = dataLocalISO(new Date());
+    servicosDaPagina.forEach(([id]) => {
+      const resumo = document.getElementById(id);
+      if (resumo) resumo.style.display = "none";
     });
-
-    botoesHora.forEach(function (botao) {
-      botao.classList.remove("hora-selecionada");
-    });
-
-    textoData.textContent = "Data:";
-    textoHora.textContent = "Hora:";
+    limparHoraSelecionada();
+    if (textoData) textoData.textContent = "Data:";
+    if (textoHora) textoHora.textContent = "Hora:";
     atualizarPrecoLavagem();
+    atualizarResumoPreco();
+    limparListaCliente();
   });
-});
+
+  iniciarCancelamentoCliente();
+  atualizarPrecoLavagem();
+  atualizarResumoPreco();
+
+  async function carregarPrecos() {
+    const { data, error } = await supabaseClient
+      .from("servicos")
+      .select("nome, preco")
+      .eq("ativo", true);
+
+    if (error) {
+      console.error("Erro ao carregar preços dos serviços:", error);
+      return;
+    }
+
+    precosServicos = new Map(
+      (data || []).map((servico) => [normalizar(servico.nome), Number(servico.preco)]),
+    );
+  }
+
+  function atualizarPrecoLavagem() {
+    const campoPreco = document.getElementById("preco-lavagem");
+    if (!campoPreco || !seletorCarro) return;
+    const preco = { sedan: 30, suv: 40, carrinha: 50 }[normalizar(seletorCarro.value)];
+    campoPreco.textContent = preco == null ? "Selecione o tipo de carro" : "Preço: " + preco + " €";
+  }
+
+  function atualizarResumoPreco() {
+    const campoTotal = document.getElementById("total-marcacao");
+    if (!campoTotal) return;
+    let soma = 0;
+
+    servicosDaPagina.forEach(([id, nomeServico]) => {
+      const resumo = document.getElementById(id);
+      if (!resumo || getComputedStyle(resumo).display === "none") return;
+
+      if (id === "resumo-lavagem-completa") {
+        soma += { sedan: 30, suv: 40, carrinha: 50 }[normalizar(seletorCarro?.value)] || 0;
+      } else {
+        soma += precosServicos.get(normalizar(nomeServico)) || 0;
+      }
+    });
+
+    campoTotal.textContent = new Intl.NumberFormat("pt-PT", {
+      style: "currency",
+      currency: "EUR",
+    }).format(soma);
+  }
+
+  async function consultarHorariosIndisponiveis(dia) {
+    const { data, error } = await supabaseClient.rpc("horarios_indisponiveis", {
+      data_escolhida: dia,
+    });
+
+    if (error) {
+      console.error("Erro ao consultar horários/bloqueios:", error);
+      alert("Não consegui confirmar os horários. Confirme se executou o SQL de agenda no Supabase.");
+      return null;
+    }
+
+    const linhas = data || [];
+    return {
+      diaBloqueado: linhas.some((item) => item.dia_bloqueado),
+      horas: new Set(linhas.filter((item) => item.hora).map((item) => String(item.hora).slice(0, 5))),
+    };
+  }
+
+  async function atualizarHorariosDisponiveis() {
+    const dia = campoData.value;
+    if (!dia) return;
+
+    const resultado = await consultarHorariosIndisponiveis(dia);
+    if (!resultado) return;
+
+    botoesHora.forEach((botao) => {
+      const hora = botao.textContent.trim();
+      const bloqueado = resultado.diaBloqueado || resultado.horas.has(hora);
+      botao.disabled = bloqueado;
+      botao.classList.toggle("horario-ocupado", bloqueado);
+      if (bloqueado) botao.classList.remove("hora-selecionada");
+    });
+
+    if (resultado.diaBloqueado) {
+      alert("A lavagem está fechada nessa data. Escolha outro dia.");
+      campoData.value = "";
+    }
+  }
+
+  function limparHoraSelecionada() {
+    botoesHora.forEach((botao) => {
+      botao.classList.remove("hora-selecionada", "horario-ocupado");
+      botao.disabled = false;
+    });
+    if (textoHora) textoHora.textContent = "Hora:";
+  }
+}
+
+function chaveCliente(telefone) {
+  const numero = digitos(telefone);
+  return numero ? "wd-cliente-" + numero : "";
+}
+
+function guardarCliente(cliente) {
+  const chave = chaveCliente(cliente.telefone);
+  if (chave) localStorage.setItem(chave, JSON.stringify(cliente));
+}
+
+function restaurarCliente() {
+  const telefone = document.getElementById("telefone")?.value || "";
+  const chave = chaveCliente(telefone);
+  if (!chave) return;
+
+  const salvo = localStorage.getItem(chave);
+  if (!salvo) return;
+
+  try {
+    const cliente = JSON.parse(salvo);
+    const nome = document.getElementById("nome");
+    const email = document.getElementById("email-cliente");
+    if (nome && !nome.value) nome.value = cliente.nome || "";
+    if (email && !email.value) email.value = cliente.email || "";
+  } catch (erro) {
+    console.warn("Não foi possível restaurar os dados locais do cliente.", erro);
+  }
+}
+
+function iniciarCancelamentoCliente() {
+  const form = document.getElementById("form-consultar-marcacoes");
+  const lista = document.getElementById("marcacoes-cliente-lista");
+  if (!form || !lista) return;
+
+  const telefoneConsulta = document.getElementById("telefone-consulta");
+  const emailConsulta = document.getElementById("email-consulta");
+  telefoneConsulta.addEventListener("input", () => {
+    const salvo = localStorage.getItem(chaveCliente(telefoneConsulta.value));
+    if (!salvo || emailConsulta.value) return;
+    try {
+      emailConsulta.value = JSON.parse(salvo).email || "";
+    } catch (erro) {
+      console.warn("Não foi possível restaurar o e-mail guardado.", erro);
+    }
+  });
+
+  form.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    const telefone = document.getElementById("telefone-consulta").value.trim();
+    const email = document.getElementById("email-consulta").value.trim().toLowerCase();
+
+    lista.textContent = "A procurar marcações…";
+    const { data, error } = await supabaseClient.rpc("buscar_marcacoes_cliente", {
+      telefone_in: telefone,
+      email_in: email,
+    });
+
+    if (error) {
+      console.error("Erro ao procurar marcações do cliente:", error);
+      lista.textContent = "Não foi possível consultar. Confirme se executou o SQL de agenda no Supabase.";
+      return;
+    }
+
+    renderizarMarcacoesCliente(data || [], telefone, email, lista);
+  });
+}
+
+function renderizarMarcacoesCliente(marcacoes, telefone, email, lista) {
+  lista.replaceChildren();
+  if (!marcacoes.length) {
+    lista.textContent = "Não encontrei marcações futuras pendentes com esse telefone e e-mail.";
+    return;
+  }
+
+  marcacoes.forEach((marcacao) => {
+    const cartao = document.createElement("article");
+    cartao.className = "marcacao-cliente-item";
+    const data = new Date(marcacao.dia + "T12:00:00").toLocaleDateString("pt-PT");
+    const detalhe = document.createElement("p");
+    detalhe.textContent = data + " às " + String(marcacao.hora).slice(0, 5) + " — " + marcacao.servicos;
+
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "botao-cancelar-cliente";
+    botao.textContent = "Cancelar marcação";
+    botao.addEventListener("click", async () => {
+      if (!confirm("Quer mesmo cancelar esta marcação?")) return;
+      botao.disabled = true;
+
+      const { data: cancelada, error } = await supabaseClient.rpc("cancelar_marcacao", {
+        marcacao_id: marcacao.marcacao_id,
+        telefone_in: telefone,
+        email_in: email,
+      });
+
+      if (error || !cancelada) {
+        console.error("Erro ao cancelar marcação:", error);
+        alert(error?.message || "Não foi possível cancelar. Verifique os dados e tente novamente.");
+        botao.disabled = false;
+        return;
+      }
+
+      await consultarNovamente();
+    });
+
+    cartao.append(detalhe, botao);
+    lista.appendChild(cartao);
+  });
+
+  async function consultarNovamente() {
+    const { data, error } = await supabaseClient.rpc("buscar_marcacoes_cliente", {
+      telefone_in: telefone,
+      email_in: email,
+    });
+    if (error) {
+      lista.textContent = "A marcação foi cancelada, mas não consegui atualizar a lista.";
+      return;
+    }
+    renderizarMarcacoesCliente(data || [], telefone, email, lista);
+  }
+}
+
+function limparListaCliente() {
+  const lista = document.getElementById("marcacoes-cliente-lista");
+  if (lista) lista.replaceChildren();
+}
