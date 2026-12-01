@@ -74,7 +74,7 @@ WD-Lavagem/
 
 ## Supabase setup before publishing
 
-Run `supabase/migrations/202612010001_agenda_e_cancelamentos.sql` once in the Supabase SQL Editor. It adds the appointment total, calendar blocking table and RPC functions used by booking and cancellation.
+Apply the SQL files in `supabase/migrations` in order in the Supabase SQL Editor. They create the booking total, calendar blocking rules and cancellation RPCs, then restrict direct access to the internal booking trigger.
 
 ## 🧠 Development Highlights
 
@@ -100,3 +100,4 @@ This project allowed me to work on practical web development challenges, includi
 **Davi Moreira**
 
 [GitHub](https://github.com/Davizin16) · [LinkedIn](https://www.linkedin.com/in/davi-moreira-a3b596450/)
+
