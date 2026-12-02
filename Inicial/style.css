@@ -391,6 +391,11 @@ h1 span {
     linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.9)),
     url("https://i.pinimg.com/1200x/03/d0/f0/03d0f08d7d455498bbd4ca0fe821e85b.jpg");
 }
+#pelo-animal {
+  background-image:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.9)),
+    url("https://i.pinimg.com/1200x/d4/4a/2a/d44a2abb98f9aac3433fa009737f5c15.jpg");
+}
 
 .serviço-conteudo h3 {
   margin: 0;

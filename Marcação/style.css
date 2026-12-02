@@ -33,6 +33,16 @@ header a {
   color: white;
   text-decoration: none;
 }
+.botao-musica {
+  background-color: transparent;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.botao-musica.esta-silenciada .icone-som,
+.botao-musica:not(.esta-silenciada) .icone-mudo {
+  display: none;
+}
 
 /*================
        INÍCIO
