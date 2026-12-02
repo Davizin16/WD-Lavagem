@@ -684,6 +684,36 @@ h1 span {
     display: none;
   }
 
+  /* Mantém visível apenas o botão de música do cabeçalho */
+  #cabecalho:has(#botao-musica) {
+    display: contents;
+  }
+
+  #cabecalho:has(#botao-musica) > :not(#botao-musica) {
+    display: none;
+  }
+
+  #botao-musica {
+    position: fixed;
+    right: 16px;
+    bottom: 82px;
+    z-index: 30;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+    border: 1px solid #555;
+    border-radius: 50%;
+    background: #191919;
+  }
+
+  #botao-musica img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+
   #inicio {
     width: 100%;
     min-height: 600px;
