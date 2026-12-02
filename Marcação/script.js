@@ -125,7 +125,7 @@ async function iniciarMarcacao() {
 
     if (!nome || !telefone || !dia || !hora || escolhidos.length === 0) {
       alert(
-        "Preencha nome, e-mail, telefone, data, hora e escolha pelo menos um serviço.",
+        "Preencha nome, telefone, data, hora e escolha pelo menos um serviço.",
       );
       return;
     }
@@ -284,9 +284,7 @@ async function iniciarMarcacao() {
 
     if (error) {
       console.error("Erro ao consultar horários/bloqueios:", error);
-      alert(
-        "Não consegui confirmar os horários. Confirme se executou o SQL de agenda no Supabase.",
-      );
+      alert("Não consegui confirmar os horários.");
       return null;
     }
 
@@ -369,16 +367,6 @@ function iniciarCancelamentoCliente() {
 
   const telefoneConsulta = document.getElementById("telefone-consulta");
 
-  telefoneConsulta.addEventListener("input", () => {
-    const salvo = localStorage.getItem(chaveCliente(telefoneConsulta.value));
-    if (!salvo || emailConsulta.value) return;
-    try {
-      emailConsulta.value = JSON.parse(salvo).email || "";
-    } catch (erro) {
-      console.warn("Não foi possível restaurar o e-mail guardado.", erro);
-    }
-  });
-
   form.addEventListener("submit", async (evento) => {
     evento.preventDefault();
     const telefone = document.getElementById("telefone-consulta").value.trim();
@@ -393,8 +381,7 @@ function iniciarCancelamentoCliente() {
 
     if (error) {
       console.error("Erro ao procurar marcações do cliente:", error);
-      lista.textContent =
-        "Não foi possível consultar. Confirme se executou o SQL de agenda no Supabase.";
+      lista.textContent = "Não foi possível consultar.";
       return;
     }
 
@@ -406,7 +393,7 @@ function renderizarMarcacoesCliente(marcacoes, telefone, lista) {
   lista.replaceChildren();
   if (!marcacoes.length) {
     lista.textContent =
-      "Não encontrei marcações futuras pendentes com esse telefone e e-mail.";
+      "Não encontrei marcações futuras pendentes com esse telefone.";
     return;
   }
 
