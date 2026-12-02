@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Marcações</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="wdlagavem.jpg" />
   </head>
   <body>
     <aside>
@@ -45,22 +46,19 @@
       </div>
     </aside>
 
-    <div class="header-info">
-      <header>
-        <h1>Marcações</h1>
-        <p>Acompanhe as marcações da sua lavagem</p>
-        <div class="filtros-marcacoes">
-          <select name="filtro" id="filtro">
-            <option value="todas">Todas</option>
-            <option value="pendente">Pendente</option>
-            <option value="concluido">Concluídos</option>
-            <option value="cancelado">Cancelados</option>
-          </select>
-        </div>
-      </header>
+    <header>
+      <h1>Marcações</h1>
+      <p>Acompanhe as marcações da sua lavagem</p>
 
-      <div id="lista-proximas"></div>
-    </div>
+      <select class="filtros-marcacoes" name="filtro" id="filtro">
+        <option value="todas">Todas</option>
+        <option value="pendente">Pendente</option>
+        <option value="concluido">Concluídos</option>
+        <option value="cancelado">Cancelados</option>
+      </select>
+    </header>
+
+    <div id="lista-proximas"></div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="../../supabase.js"></script>

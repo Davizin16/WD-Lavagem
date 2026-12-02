@@ -97,15 +97,14 @@ h1 span {
 
 #form-marcacao {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   min-width: 0;
 }
 
 /* Campos do cliente: nome, telefone e e-mail */
 #form-marcacao > .nome-div,
-#form-marcacao > #tel-div,
-#form-marcacao > .email-div {
+#form-marcacao > #tel-div {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -131,7 +130,10 @@ h1 span {
   color: white;
   font-size: 16px;
 }
-
+#email-cliente,
+.email-div {
+  display: none;
+}
 #nome:focus,
 #telefone:focus,
 #email-cliente:focus {

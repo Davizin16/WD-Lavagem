@@ -36,7 +36,8 @@ function obterServicos(marcacao) {
 let todasMarcacoes = [];
 
 async function iniciarPagina() {
-  const { data: sessao, error: erroSessao } = await supabaseClient.auth.getSession();
+  const { data: sessao, error: erroSessao } =
+    await supabaseClient.auth.getSession();
   if (erroSessao || !sessao.session) {
     window.location.replace("../Visao-Geral/index.html");
     return;
@@ -96,10 +97,7 @@ function mostrarTodasMarcacoes(marcacoes) {
       return true;
     }
     if (filtro === "pendente") {
-      return (
-        !estado.includes("conclu") &&
-        !estado.includes("cancel")
-      );
+      return !estado.includes("conclu") && !estado.includes("cancel");
     }
     if (filtro === "concluido") return estado.includes("conclu");
     if (filtro === "cancelado") return estado.includes("cancel");
@@ -138,7 +136,7 @@ function mostrarTodasMarcacoes(marcacoes) {
       : "—";
 
     const estadoOriginal = marcacao["cancelado-pelo-cliente"]
-      ? "Cancelado pelo cliente"
+      ? "Cancelado"
       : String(marcacao.status || "Pendente");
     const estadoNormalizado = normalizar(estadoOriginal);
 

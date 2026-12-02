@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Calendário | WD Lavagem</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="wdlagavem.jpg" />
   </head>
 
   <body>
@@ -20,7 +21,7 @@
         </a>
       </div>
       <div class="btn-aside">
-        <a href="index.html">
+        <a href="../Marcacoes/index.html">
           <button>
             <img
               src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA0klEQVR4AcRSgQ3CMAwDLoFPxmWIS3hln8Anw+6WKY0yVY22pYqXtklqp93tcvDIJZiWsdXkEp624tw/twMoGoAvUIwKiLJwPowRKsTagXsC28ELgTsQNdZ+dLElqNh1YsecJGu6JVgDe01cgmtweKJcAi8xupdLIL+fqG+tJU/73A7krUVRay152ud20LpzG9fKZZ7bQevObVxUa5/bgVYSndsORh4kj9frWQuUM+CLWYI3dqsErHvsh2SeATdbRYBHG4EnELUHCiuBFcHMue/3DwAA//9nQZJDAAAABklEQVQDAAw2tjE/E0TwAAAAAElFTkSuQmCC"
@@ -29,7 +30,7 @@
         </a>
       </div>
       <div class="btn-aside">
-        <a href="../Calendario/index.html">
+        <a href="index.html">
           <button>
             <img
               src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA0klEQVR4AcRSgQ3CMAwDLoFPxmWIS3hln8Anw+6WKY0yVY22pYqXtklqp93tcvDIJZiWsdXkEp624tw/twMoGoAvUIwKiLJwPowRKsTagXsC28ELgTsQNdZ+dLElqNh1YsecJGu6JVgDe01cgmtweKJcAi8xupdLIL+fqG+tJU/73A7krUVRay152ud20LpzG9fKZZ7bQevObVxUa5/bgVYSndsORh4kj9frWQuUM+CLWYI3dqsErHvsh2SeATdbRYBHG4EnELUHCiuBFcHMue/3DwAA//9nQZJDAAAABklEQVQDAAw2tjE/E0TwAAAAAElFTkSuQmCC"
@@ -46,11 +47,13 @@
       </div>
     </aside>
 
-    <header>
+    <header class="cabecalho-v">
       <h1>Calendário</h1>
       <p>Acompanhe as marcações do mês</p>
 
-      <button id="botao-hoje" class="botao-hoje" type="button">Ir para hoje</button>
+      <button id="botao-hoje" class="botao-hoje" type="button">
+        Ir para hoje
+      </button>
     </header>
     <main class="conteudo">
       <section class="resumos" aria-label="Resumo do mês">
@@ -117,7 +120,10 @@
           </div>
           <span id="quantidade-dia" class="contador-dia">0 marcações</span>
         </div>
-        <p class="faturamento-dia">Faturamento realizado neste dia: <strong id="faturamento-dia">0,00 €</strong></p>
+        <p class="faturamento-dia">
+          Faturamento realizado neste dia:
+          <strong id="faturamento-dia">0,00 €</strong>
+        </p>
 
         <div id="lista-dia" class="lista-dia">
           <p class="mensagem-vazia">A carregar marcações…</p>

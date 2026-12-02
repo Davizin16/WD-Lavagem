@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Marcação</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="wdlagavem.jpg" />
   </head>
   <body>
    
@@ -288,12 +289,11 @@
         </div>
       <section class="area-cliente" aria-labelledby="titulo-area-cliente">
         <h2 id="titulo-area-cliente">Consultar ou cancelar uma marcação</h2>
-        <p>Indique o telefone e o e-mail usados na marcação. Só aparecem marcações futuras ainda pendentes.</p>
+        <p>Indique o telefone usado na marcação.</p>
         <form id="form-consultar-marcacoes" class="form-consulta-cliente">
           <label for="telefone-consulta">Telefone</label>
           <input id="telefone-consulta" type="tel" autocomplete="tel" required>
-          <label for="email-consulta">E-mail</label>
-          <input id="email-consulta" type="email" autocomplete="email" required>
+          
           <button type="submit">Procurar marcações</button>
         </form>
         <div id="marcacoes-cliente-lista" aria-live="polite"></div>
