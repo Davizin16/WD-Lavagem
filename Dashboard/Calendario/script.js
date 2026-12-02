@@ -78,7 +78,8 @@ function obterValor(marcacao) {
 }
 
 async function iniciarCalendario() {
-  const { data: sessao, error: erroSessao } = await supabaseClient.auth.getSession();
+  const { data: sessao, error: erroSessao } =
+    await supabaseClient.auth.getSession();
   if (erroSessao || !sessao.session) {
     window.location.replace("../Visao-Geral/index.html");
     return;
@@ -317,7 +318,16 @@ function mostrarMarcacoesDoDia() {
     telefone.className = "detalhe-marcacao";
     telefone.textContent = `Telefone: ${obterTelefone(marcacao)}`;
 
-    detalhes.append(nome, servico, telefone);
+    const valor = document.createElement("p");
+    valor.className = "detalhe-marcacao valor-marcacao";
+    valor.textContent =
+      "Valor: " +
+      new Intl.NumberFormat("pt-PT", {
+        style: "currency",
+        currency: "EUR",
+      }).format(obterValor(marcacao));
+
+    detalhes.append(nome, servico, telefone, valor);
 
     const estado = document.createElement("span");
     estado.className = `etiqueta-estado ${tipoEstado(marcacao)}`;

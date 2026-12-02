@@ -34,7 +34,7 @@ function dataLocalISO(data) {
   const ano = data.getFullYear();
   const mes = String(data.getMonth() + 1).padStart(2, "0");
   const dia = String(data.getDate()).padStart(2, "0");
-  return ano + "-" + mes + "-" + dia;
+  return `${ano}-${mes}-${dia}`;
 }
 
 async function iniciarMarcacao() {
@@ -46,23 +46,27 @@ async function iniciarMarcacao() {
   const form = document.getElementById("form-marcacao");
   const campoData = document.getElementById("data");
   const campoTelefone = document.getElementById("telefone");
-
   const campoNome = document.getElementById("nome");
   const seletorCarro = document.getElementById("lavagem-select");
+  const peloAnimal = document.getElementById("pelo-animal");
   const textoData = document.querySelector("#dt-confirm p");
   const textoHora = document.querySelector("#hr-confirm p");
   const botoesHora = [...document.querySelectorAll(".horarios button")];
 
-  if (!form || !campoData || !campoTelefone || !campoNome) return;
+  if (!form || !campoData || !campoTelefone || !campoNome) {
+    console.error("Falta algum campo obrigatório do formulário.");
+    return;
+  }
 
   campoData.min = dataLocalISO(new Date());
 
   await carregarPrecos();
   restaurarCliente();
 
-  servicosDaPagina.forEach(([idResumo, nome, idBotao]) => {
+  servicosDaPagina.forEach(([idResumo, , idBotao]) => {
     const botao = document.getElementById(idBotao);
     const resumo = document.getElementById(idResumo);
+
     if (!botao || !resumo) return;
 
     botao.addEventListener("click", () => {
@@ -76,31 +80,40 @@ async function iniciarMarcacao() {
     });
   });
 
-  document.getElementById("lavagem-select")?.addEventListener("change", () => {
+  seletorCarro?.addEventListener("change", () => {
     atualizarPrecoLavagem();
     atualizarResumoPreco();
   });
+
+  // O checkbox atualiza o total mostrado antes de enviar o formulário.
+  peloAnimal?.addEventListener("change", atualizarResumoPreco);
 
   campoData.addEventListener("change", async () => {
     if (textoData) {
       const partes = campoData.value.split("-");
       textoData.textContent =
         partes.length === 3
-          ? "Data: " + partes[2] + "/" + partes[1] + "/" + partes[0]
+          ? `Data: ${partes[2]}/${partes[1]}/${partes[0]}`
           : "Data:";
     }
+
     limparHoraSelecionada();
     await atualizarHorariosDisponiveis();
   });
 
   botoesHora.forEach((botao) => {
     botao.type = "button";
+
     botao.addEventListener("click", () => {
       if (botao.disabled) return;
+
       botoesHora.forEach((outro) => outro.classList.remove("hora-selecionada"));
+
       botao.classList.add("hora-selecionada");
-      if (textoHora)
-        textoHora.textContent = "Hora: " + botao.textContent.trim();
+
+      if (textoHora) {
+        textoHora.textContent = `Hora: ${botao.textContent.trim()}`;
+      }
     });
   });
 
@@ -111,13 +124,13 @@ async function iniciarMarcacao() {
     evento.preventDefault();
 
     const nome = campoNome.value.trim();
-
     const telefone = campoTelefone.value.trim();
     const dia = campoData.value;
     const horaBotao = document.querySelector(
       ".horarios button.hora-selecionada",
     );
     const hora = horaBotao?.textContent.trim();
+
     const escolhidos = servicosDaPagina.filter(([id]) => {
       const resumo = document.getElementById(id);
       return resumo && getComputedStyle(resumo).display !== "none";
@@ -138,6 +151,7 @@ async function iniciarMarcacao() {
     const lavagemSelecionada = escolhidos.some(
       ([id]) => id === "resumo-lavagem-completa",
     );
+
     if (lavagemSelecionada && !seletorCarro?.value) {
       alert("Selecione o tipo de carro para a lavagem completa.");
       return;
@@ -145,6 +159,7 @@ async function iniciarMarcacao() {
 
     const indisponiveis = await consultarHorariosIndisponiveis(dia);
     if (!indisponiveis) return;
+
     if (indisponiveis.diaBloqueado || indisponiveis.horas.has(hora)) {
       alert("Esse horário já não está disponível. Escolha outro.");
       await atualizarHorariosDisponiveis();
@@ -157,32 +172,46 @@ async function iniciarMarcacao() {
     for (const [id, nomeServico] of escolhidos) {
       if (id === "resumo-lavagem-completa") {
         const tipoCarro = normalizar(seletorCarro.value);
-        const precoCarro = { sedan: 30, suv: 40, carrinha: 50 }[tipoCarro];
+        const precoCarro = {
+          sedan: 30,
+          suv: 40,
+          carrinha: 50,
+        }[tipoCarro];
+
+        if (precoCarro == null) {
+          alert("Selecione um tipo de carro válido.");
+          return;
+        }
+
         total += precoCarro;
+
         nomesParaSalvar.push(
-          nomeServico +
-            " - " +
-            seletorCarro.selectedOptions[0].textContent.trim(),
+          `${nomeServico} - ${seletorCarro.selectedOptions[0].textContent.trim()}`,
         );
       } else {
-        const chave = normalizar(nomeServico);
-        const preco = precosServicos.get(chave);
+        const preco = precosServicos.get(normalizar(nomeServico));
+
         if (preco == null) {
           alert(
-            "Não encontrei o preço de " +
-              nomeServico +
-              " na tabela servicos do Supabase.",
+            `Não encontrei o preço de "${nomeServico}" na tabela servicos do Supabase.`,
           );
           return;
         }
+
         total += preco;
         nomesParaSalvar.push(nomeServico);
       }
     }
 
+    // Soma o extra uma única vez, fora do ciclo dos serviços.
+    if (peloAnimal?.checked) {
+      const adicional = precosServicos.get(normalizar("Pelo de animal")) ?? 10;
+      total += adicional;
+      nomesParaSalvar.push(`Pelo de animal`);
+    }
+
     const payload = {
       "nome-cliente": nome,
-
       telefone,
       "dia-marcado": dia,
       "hora-marcada": hora,
@@ -197,23 +226,29 @@ async function iniciarMarcacao() {
     const { error } = await supabaseClient.from("marcacoes").insert([payload]);
 
     if (botaoEnviar) botaoEnviar.disabled = false;
+
     if (error) {
       console.error("Erro ao guardar marcação:", error);
-      alert("Não foi possível guardar a marcação: " + error.message);
+      alert(`Não foi possível guardar a marcação: ${error.message}`);
       return;
     }
 
     guardarCliente({ nome, telefone });
     alert("Marcação realizada com sucesso!");
+
     form.reset();
     campoData.min = dataLocalISO(new Date());
+
     servicosDaPagina.forEach(([id]) => {
       const resumo = document.getElementById(id);
       if (resumo) resumo.style.display = "none";
     });
+
     limparHoraSelecionada();
+
     if (textoData) textoData.textContent = "Data:";
     if (textoHora) textoHora.textContent = "Hora:";
+
     atualizarPrecoLavagem();
     atualizarResumoPreco();
     limparListaCliente();
@@ -245,16 +280,21 @@ async function iniciarMarcacao() {
   function atualizarPrecoLavagem() {
     const campoPreco = document.getElementById("preco-lavagem");
     if (!campoPreco || !seletorCarro) return;
-    const preco = { sedan: 30, suv: 40, carrinha: 50 }[
-      normalizar(seletorCarro.value)
-    ];
+
+    const preco = {
+      sedan: 30,
+      suv: 40,
+      carrinha: 50,
+    }[normalizar(seletorCarro.value)];
+
     campoPreco.textContent =
-      preco == null ? "Selecione o tipo de carro" : "Preço: " + preco + " €";
+      preco == null ? "Selecione o tipo de carro" : `Preço: ${preco} €`;
   }
 
   function atualizarResumoPreco() {
     const campoTotal = document.getElementById("total-marcacao");
     if (!campoTotal) return;
+
     let soma = 0;
 
     servicosDaPagina.forEach(([id, nomeServico]) => {
@@ -263,13 +303,19 @@ async function iniciarMarcacao() {
 
       if (id === "resumo-lavagem-completa") {
         soma +=
-          { sedan: 30, suv: 40, carrinha: 50 }[
-            normalizar(seletorCarro?.value)
-          ] || 0;
+          {
+            sedan: 30,
+            suv: 40,
+            carrinha: 50,
+          }[normalizar(seletorCarro?.value)] || 0;
       } else {
         soma += precosServicos.get(normalizar(nomeServico)) || 0;
       }
     });
+
+    if (peloAnimal?.checked) {
+      soma += precosServicos.get(normalizar("Pelo de animal")) ?? 10;
+    }
 
     campoTotal.textContent = new Intl.NumberFormat("pt-PT", {
       style: "currency",
@@ -289,6 +335,7 @@ async function iniciarMarcacao() {
     }
 
     const linhas = data || [];
+
     return {
       diaBloqueado: linhas.some((item) => item.dia_bloqueado),
       horas: new Set(
@@ -309,9 +356,13 @@ async function iniciarMarcacao() {
     botoesHora.forEach((botao) => {
       const hora = botao.textContent.trim();
       const bloqueado = resultado.diaBloqueado || resultado.horas.has(hora);
+
       botao.disabled = bloqueado;
       botao.classList.toggle("horario-ocupado", bloqueado);
-      if (bloqueado) botao.classList.remove("hora-selecionada");
+
+      if (bloqueado) {
+        botao.classList.remove("hora-selecionada");
+      }
     });
 
     if (resultado.diaBloqueado) {
@@ -325,13 +376,14 @@ async function iniciarMarcacao() {
       botao.classList.remove("hora-selecionada", "horario-ocupado");
       botao.disabled = false;
     });
+
     if (textoHora) textoHora.textContent = "Hora:";
   }
 }
 
 function chaveCliente(telefone) {
   const numero = digitos(telefone);
-  return numero ? "wd-cliente-" + numero : "";
+  return numero ? `wd-cliente-${numero}` : "";
 }
 
 function guardarCliente(cliente) {
@@ -351,7 +403,9 @@ function restaurarCliente() {
     const cliente = JSON.parse(salvo);
     const nome = document.getElementById("nome");
 
-    if (nome && !nome.value) nome.value = cliente.nome || "";
+    if (nome && !nome.value) {
+      nome.value = cliente.nome || "";
+    }
   } catch (erro) {
     console.warn(
       "Não foi possível restaurar os dados locais do cliente.",
@@ -365,18 +419,18 @@ function iniciarCancelamentoCliente() {
   const lista = document.getElementById("marcacoes-cliente-lista");
   if (!form || !lista) return;
 
-  const telefoneConsulta = document.getElementById("telefone-consulta");
+  const campoTelefone = document.getElementById("telefone-consulta");
+  if (!campoTelefone) return;
 
   form.addEventListener("submit", async (evento) => {
     evento.preventDefault();
-    const telefone = document.getElementById("telefone-consulta").value.trim();
 
+    const telefone = campoTelefone.value.trim();
     lista.textContent = "A procurar marcações…";
+
     const { data, error } = await supabaseClient.rpc(
       "buscar_marcacoes_cliente",
-      {
-        telefone_in: telefone,
-      },
+      { telefone_in: telefone },
     );
 
     if (error) {
@@ -391,6 +445,7 @@ function iniciarCancelamentoCliente() {
 
 function renderizarMarcacoesCliente(marcacoes, telefone, lista) {
   lista.replaceChildren();
+
   if (!marcacoes.length) {
     lista.textContent =
       "Não encontrei marcações futuras pendentes com esse telefone.";
@@ -400,23 +455,22 @@ function renderizarMarcacoesCliente(marcacoes, telefone, lista) {
   marcacoes.forEach((marcacao) => {
     const cartao = document.createElement("article");
     cartao.className = "marcacao-cliente-item";
-    const data = new Date(marcacao.dia + "T12:00:00").toLocaleDateString(
+
+    const data = new Date(`${marcacao.dia}T12:00:00`).toLocaleDateString(
       "pt-PT",
     );
+
     const detalhe = document.createElement("p");
-    detalhe.textContent =
-      data +
-      " às " +
-      String(marcacao.hora).slice(0, 5) +
-      " — " +
-      marcacao.servicos;
+    detalhe.textContent = `${data} às ${String(marcacao.hora).slice(0, 5)} — ${marcacao.servicos}`;
 
     const botao = document.createElement("button");
     botao.type = "button";
     botao.className = "botao-cancelar-cliente";
     botao.textContent = "Cancelar marcação";
+
     botao.addEventListener("click", async () => {
       if (!confirm("Quer mesmo cancelar esta marcação?")) return;
+
       botao.disabled = true;
 
       const { data: cancelada, error } = await supabaseClient.rpc(
@@ -447,15 +501,15 @@ function renderizarMarcacoesCliente(marcacoes, telefone, lista) {
   async function consultarNovamente() {
     const { data, error } = await supabaseClient.rpc(
       "buscar_marcacoes_cliente",
-      {
-        telefone_in: telefone,
-      },
+      { telefone_in: telefone },
     );
+
     if (error) {
       lista.textContent =
         "A marcação foi cancelada, mas não consegui atualizar a lista.";
       return;
     }
+
     renderizarMarcacoesCliente(data || [], telefone, lista);
   }
 }

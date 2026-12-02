@@ -98,7 +98,7 @@ img {
   height: auto;
 }
 
-#cabecalho button {
+.marcar {
   padding: 10px 20px;
   border: none;
   border-radius: 10px;
@@ -109,7 +109,16 @@ img {
   letter-spacing: 1px;
   cursor: pointer;
 }
+.botao-musica {
+  background-color: transparent;
+  border-radius: 12px;
+  cursor: pointer;
+}
 
+.botao-musica.esta-silenciada .icone-som,
+.botao-musica:not(.esta-silenciada) .icone-mudo {
+  display: none;
+}
 /*================
   INÍCIO
   ================*/

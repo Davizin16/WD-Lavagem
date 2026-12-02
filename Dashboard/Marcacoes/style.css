@@ -108,6 +108,9 @@ header p {
   padding: 10px 40px;
   border-radius: 20px;
 }
+.tabela-marcacoes td {
+  padding: 10px 40px;
+}
 .icone-info {
   width: 20px;
   height: 20px;
@@ -158,6 +161,15 @@ header p {
   margin: 0;
   border-radius: 15px;
   padding: 10px;
+}
+
+button {
+  background-color: transparent;
+  border: 1px solid #ddd;
+  color: #b90000;
+  border-radius: 7px;
+  padding: 6px 9px;
+  cursor: pointer;
 }
 /* Tablet */
 @media (max-width: 1000px) {

@@ -323,6 +323,45 @@ header p {
   border-radius: 15px;
   padding: 10px;
 }
+.editor-valor {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.valor-montante {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.botao-editar-valor,
+.botao-guardar-valor,
+.botao-cancelar-edicao {
+  padding: 6px 9px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  background: white;
+  cursor: pointer;
+}
+
+.botao-editar-valor {
+  color: #b90000;
+}
+
+.botao-guardar-valor {
+  color: white;
+  border-color: #b90000;
+  background: #b90000;
+}
+
+.campo-editar-valor {
+  width: 90px;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+}
 /* Tablet */
 @media (max-width: 1000px) {
   aside {

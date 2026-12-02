@@ -441,7 +441,28 @@ h1 span {
 #conf-btn:hover {
   background-color: #a90000;
 }
+.opcao-pelo-animal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid #444;
+  border-radius: 10px;
+  background: #191919;
+  cursor: pointer;
+}
 
+.opcao-pelo-animal input {
+  width: 18px;
+  height: 18px;
+  accent-color: #cc0000;
+}
+
+.opcao-pelo-animal strong {
+  color: #ff5252;
+  white-space: nowrap;
+}
 /*================
        QUALIDADES
   ================*/

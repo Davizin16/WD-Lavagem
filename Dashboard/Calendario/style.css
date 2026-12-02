@@ -393,6 +393,10 @@ h2 {
 .erro {
   color: #b42323;
 }
+.valor-marcacao {
+  color: var(--red);
+  font-weight: 700;
+}
 /* Telemóvel */
 @media (max-width: 650px) {
   aside {

@@ -265,6 +265,7 @@ function mostrarProximasMarcacoes(marcacoes) {
   cabecalho.innerHTML = `
     <tr> 
       
+      <th>Valor</th>
       <th>Cliente</th>
       <th>Telefone</th>
       <th>Serviço</th>
@@ -286,6 +287,10 @@ function mostrarProximasMarcacoes(marcacoes) {
     const servicos = obterServicos(marcacao).join(", ");
     const dataOriginal = obterData(marcacao);
     const hora = obterHora(marcacao) || "—";
+
+    linha.appendChild(
+      criarCelulaValor(marcacao, () => atualizarCartoes(marcacoes)),
+    );
 
     const dataFormatada = dataOriginal
       ? new Date(`${dataOriginal}T12:00:00`).toLocaleDateString("pt-PT")
@@ -386,4 +391,100 @@ function mostrarProximasMarcacoes(marcacoes) {
 
   tabela.append(cabecalho, corpo);
   lista.replaceChildren(tabela);
+}
+function criarCelulaValor(marcacao, aoGuardar) {
+  const celula = document.createElement("td");
+  const grupo = document.createElement("div");
+  grupo.className = "editor-valor";
+  celula.appendChild(grupo);
+
+  function mostrarValor() {
+    grupo.replaceChildren();
+
+    const textoValor = document.createElement("span");
+    textoValor.className = "valor-montante";
+    textoValor.textContent = formatarEuro(marcacao["valor-total"]);
+
+    const botaoEditar = document.createElement("button");
+    botaoEditar.type = "button";
+    botaoEditar.className = "botao-editar-valor";
+    botaoEditar.textContent = "Editar";
+    botaoEditar.addEventListener("click", editarValor);
+
+    grupo.append(textoValor, botaoEditar);
+  }
+
+  function editarValor() {
+    grupo.replaceChildren();
+
+    const campo = document.createElement("input");
+    campo.type = "number";
+    campo.min = "0";
+    campo.step = "0.01";
+    campo.value = Number(marcacao["valor-total"] ?? 0).toFixed(2);
+    campo.className = "campo-editar-valor";
+    campo.setAttribute("aria-label", "Novo valor da marcação");
+
+    const botaoGuardar = document.createElement("button");
+    botaoGuardar.type = "button";
+    botaoGuardar.className = "botao-guardar-valor";
+    botaoGuardar.textContent = "Guardar";
+
+    const botaoCancelar = document.createElement("button");
+    botaoCancelar.type = "button";
+    botaoCancelar.className = "botao-cancelar-edicao";
+    botaoCancelar.textContent = "Cancelar";
+    botaoCancelar.addEventListener("click", mostrarValor);
+
+    botaoGuardar.addEventListener("click", async () => {
+      const novoValor = Number(campo.value);
+
+      if (!Number.isFinite(novoValor) || novoValor < 0) {
+        alert("Insere um valor válido.");
+        return;
+      }
+
+      if (marcacao.id == null) {
+        alert("Esta marcação não tem um ID para atualizar.");
+        return;
+      }
+
+      botaoGuardar.disabled = true;
+
+      const { data, error } = await supabaseClient
+        .from("marcacoes")
+        .update({ "valor-total": Number(novoValor.toFixed(2)) })
+        .eq("id", marcacao.id)
+        .select("id")
+        .single();
+
+      if (error || !data) {
+        console.error("Erro ao atualizar o valor:", error);
+        alert(
+          `Não foi possível guardar o valor: ${
+            error?.message || "marcação não encontrada"
+          }`,
+        );
+        botaoGuardar.disabled = false;
+        return;
+      }
+
+      marcacao["valor-total"] = Number(novoValor.toFixed(2));
+      mostrarValor();
+      aoGuardar?.();
+    });
+
+    grupo.append(campo, botaoGuardar, botaoCancelar);
+    campo.focus();
+  }
+
+  mostrarValor();
+  return celula;
+}
+
+function formatarEuro(valor) {
+  return new Intl.NumberFormat("pt-PT", {
+    style: "currency",
+    currency: "EUR",
+  }).format(Number(valor) || 0);
 }
